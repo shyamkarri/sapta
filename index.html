@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<script type="application/json" id="cowork-artifact-meta">
+{
+  "name": "Sapta Business Os",
+  "schemaVersion": 1,
+  "description": "SAPTA Family Business Operating System — interactive strategy console for 7 family assets near Visakhapatnam: executive dashboard, asset portfolio, 5 investment models, 180+ business ideas, ecosystem flywheel, financial engine with IRR/subsidies, 10-year roadmap, remote org chart, 12 SOPs, AI automation grid, brand & marketing plan, legal/tax structure, risk matrix, and live-style dashboards."
+}
+</script>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAPTA — Family Business Operating System</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
+<style>
+:root{
+  color-scheme: light;
+  --navy:#0B1E3B; --navy2:#122A52; --ink:#101828; --slate:#475467; --mute:#98A2B3;
+  --bg:#F5F6FA; --card:#FFFFFF; --line:#E4E7EC; --soft:#F0F2F7;
+  --em:#0E9F6E; --em2:#D1FAE5; --gold:#B7791F; --gold2:#FEF3C7; --blue:#1D4ED8; --blue2:#DBEAFE;
+  --red:#DC2626; --red2:#FEE2E2; --purple:#7C3AED; --purple2:#EDE9FE; --teal:#0D9488; --teal2:#CCFBF1;
+  --r:14px; --sh:0 1px 3px rgba(16,24,40,.07),0 8px 24px -12px rgba(16,24,40,.12);
+  --shh:0 4px 12px rgba(16,24,40,.08),0 16px 40px -12px rgba(16,24,40,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.app{display:flex;min-height:100vh}
+/* ============ SIDEBAR ============ */
+.side{width:248px;min-width:248px;background:linear-gradient(180deg,#0B1E3B 0%,#0E2547 60%,#0B1E3B 100%);color:#CBD5E1;position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 12px 30px;scrollbar-width:thin}
+.logo{display:flex;align-items:center;gap:10px;padding:6px 10px 18px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:14px}
+.logo-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#0E9F6E,#0D9488 60%,#1D4ED8);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:17px;letter-spacing:-.5px;box-shadow:0 4px 14px rgba(14,159,110,.45)}
+.logo b{color:#fff;font-size:16px;letter-spacing:2.5px;display:block;line-height:1.1}
+.logo span{font-size:9.5px;color:#7E93B8;letter-spacing:1.4px;text-transform:uppercase}
+.ngroup{font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;color:#5C729B;padding:14px 12px 6px}
+.nav a{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:9px;color:#B9C6DC;text-decoration:none;font-size:13px;font-weight:500;cursor:pointer;margin:1px 0;transition:.15s}
+.nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav a.on{background:linear-gradient(90deg,rgba(14,159,110,.28),rgba(14,159,110,.10));color:#fff;box-shadow:inset 2.5px 0 0 #0E9F6E}
+.nav a svg{width:16px;height:16px;flex:none;opacity:.85}
+.side-foot{margin-top:18px;padding:12px;border-radius:12px;background:rgba(255,255,255,.05);font-size:11px;color:#8AA0C4;line-height:1.5}
+.side-foot b{color:#D9E4F5}
+/* ============ MAIN ============ */
+.main{flex:1;min-width:0;padding:0 34px 70px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(245,246,250,.88);backdrop-filter:blur(10px);margin:0 -34px;padding:14px 34px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px}
+.crumb{font-size:12px;color:var(--mute)}
+.crumb b{color:var(--ink);font-weight:600}
+.topbar .pill{margin-left:auto}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 11px;border-radius:99px;background:var(--em2);color:#046C4E;white-space:nowrap}
+.pill.gold{background:var(--gold2);color:#92400E}.pill.blue{background:var(--blue2);color:#1E40AF}
+.pill.red{background:var(--red2);color:#991B1B}.pill.purple{background:var(--purple2);color:#5B21B6}
+.pill.gray{background:var(--soft);color:var(--slate)}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+section.page{display:none;padding-top:26px;animation:fade .35s ease}
+section.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--em);margin-bottom:6px}
+h1{font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.15}
+h1 + .sub{color:var(--slate);font-size:14px;margin-top:6px;max-width:760px}
+h2{font-size:17px;font-weight:700;letter-spacing:-.3px;margin:34px 0 4px}
+h2 + .sub2{color:var(--slate);font-size:12.5px;margin-bottom:14px}
+.hr{height:1px;background:var(--line);margin:30px 0}
+/* cards / grids */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.card.hover:hover{box-shadow:var(--shh);transform:translateY(-2px)}
+.card{transition:.2s}
+.kpi .lbl{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--mute)}
+.kpi .val{font-size:25px;font-weight:800;letter-spacing:-.8px;margin:5px 0 2px}
+.kpi .chg{font-size:11.5px;font-weight:600}
+.up{color:var(--em)}.dn{color:var(--red)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);font-weight:700;padding:9px 10px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--soft);vertical-align:top}
+tr:hover td{background:#FAFBFE}
+td b{font-weight:650}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.twrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--sh)}
+.twrap table{min-width:640px}
+.twrap.pad{padding:6px 8px}
+/* tags & bars */
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:2.5px 8px;border-radius:6px;letter-spacing:.3px}
+.t-em{background:var(--em2);color:#046C4E}.t-gold{background:var(--gold2);color:#92400E}
+.t-blue{background:var(--blue2);color:#1E40AF}.t-red{background:var(--red2);color:#991B1B}
+.t-purple{background:var(--purple2);color:#5B21B6}.t-gray{background:var(--soft);color:var(--slate)}
+.t-teal{background:var(--teal2);color:#0F766E}
+.bar{height:6px;border-radius:99px;background:var(--soft);overflow:hidden;min-width:56px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0E9F6E,#0D9488)}
+.bar.b-gold i{background:linear-gradient(90deg,#D97706,#B7791F)}
+.bar.b-blue i{background:linear-gradient(90deg,#2563EB,#1D4ED8)}
+.bar.b-red i{background:linear-gradient(90deg,#EF4444,#DC2626)}
+.score{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--slate)}
+/* accordions */
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:10px;overflow:hidden}
+details.acc summary{list-style:none;cursor:pointer;padding:15px 18px;display:flex;align-items:center;gap:12px;font-weight:650;font-size:13.5px;transition:.15s}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary:hover{background:#FAFBFE}
+details.acc summary .chev{margin-left:auto;transition:.25s;color:var(--mute);flex:none}
+details.acc[open] summary .chev{transform:rotate(90deg)}
+details.acc .accbody{padding:2px 18px 18px;border-top:1px dashed var(--line);color:var(--slate)}
+.icobox{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none}
+.i-em{background:var(--em2);color:#046C4E}.i-gold{background:var(--gold2);color:#92400E}
+.i-blue{background:var(--blue2);color:#1E40AF}.i-red{background:var(--red2);color:#991B1B}
+.i-purple{background:var(--purple2);color:#5B21B6}.i-teal{background:var(--teal2);color:#0F766E}
+.i-navy{background:#E2E8F4;color:var(--navy)}
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--slate);font-size:12px;font-weight:600;padding:7px 14px;border-radius:99px;cursor:pointer;transition:.15s}
+.tabs button:hover{border-color:#C6CEDC}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 3px 10px rgba(11,30,59,.3)}
+/* misc */
+.flowchip{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 13px;font-size:12px;font-weight:600;box-shadow:var(--sh);white-space:nowrap}
+.arrow{color:var(--mute);font-weight:800}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--slate);margin-top:10px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:-1px}
+.note{background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1px solid #FDE68A;border-radius:12px;padding:13px 16px;font-size:12.5px;color:#78350F;margin:14px 0}
+.note.blue{background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-color:#BFDBFE;color:#1E3A8A}
+.note.green{background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border-color:#A7F3D0;color:#065F46}
+.chartbox{position:relative;height:250px}
+.mini-chart{position:relative;height:170px}
+ul.clean{list-style:none}
+ul.clean li{padding:5px 0 5px 22px;position:relative;color:var(--slate);font-size:12.5px}
+ul.clean li:before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:2px;background:var(--em)}
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;padding:7px 0 7px 36px;position:relative;font-size:12.5px;color:var(--slate);border-bottom:1px dashed var(--soft)}
+ol.steps li:last-child{border-bottom:none}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:7px;background:var(--navy);color:#fff;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.steps li b{color:var(--ink)}
+@media(max-width:900px){.side{display:none}.main{padding:0 16px 60px}.topbar{margin:0 -16px;padding:12px 16px}}
+@keyframes dashmove{to{stroke-dashoffset:-24}}
+.flow-anim{stroke-dasharray:6 6;animation:dashmove 1.4s linear infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="logo"><div class="logo-mark">S7</div><div><b>SAPTA</b><span>Family Business OS</span></div></div>
+  <nav class="nav" id="nav">
+    <div class="ngroup">Command Center</div>
+    <a data-p="exec" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Executive Dashboard</a>
+    <a data-p="assets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>Asset Portfolio</a>
+    <div class="ngroup">Strategy</div>
+    <a data-p="models"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Business Models A–E</a>
+    <a data-p="ideas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Idea Bank (185)</a>
+    <a data-p="eco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M6.5 6.5l3.5 3.5M17.5 6.5L14 10M6.5 17.5L10 14M17.5 17.5L14 14"/></svg>The Ecosystem</a>
+    <div class="ngroup">Execution</div>
+    <a data-p="fin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Financial Engine</a>
+    <a data-p="road"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Roadmap 0→10 Yrs</a>
+    <a data-p="org"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M12 10v3M12 13l-5 2M12 13l5 2"/></svg>Remote Organization</a>
+    <a data-p="sop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>SOP Library</a>
+    <div class="ngroup">Systems</div>
+    <a data-p="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/><circle cx="12" cy="12" r="2.5"/></svg>AI Automation Grid</a>
+    <a data-p="mkt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-7-7 18-2.5-7.5L3 11z"/></svg>Brand &amp; Marketing</a>
+    <a data-p="legal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7l7-4 7 4M5 7l-3 7a4 4 0 0 0 6 0L5 7zM19 7l-3 7a4 4 0 0 0 6 0l-3-7zM8 21h8"/></svg>Legal &amp; Tax Structure</a>
+    <a data-p="risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l10 18H2L12 2z"/><path d="M12 9v5M12 17.5v.5"/></svg>Risk Command</a>
+    <a data-p="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>Live Dashboards</a>
+  </nav>
+  <div class="side-foot"><b>SAPTA</b> · Sanskrit for “seven” — one operating system for seven family assets, run remotely from anywhere in the world.</div>
+</aside>
+<div class="main">
+<div class="topbar"><span class="crumb">SAPTA OS / <b id="crumb">Executive Dashboard</b></span><span class="pill"><span class="dot"></span>Remote Ops · Visakhapatnam</span></div>
+<!-- ================= EXECUTIVE DASHBOARD ================= -->
+<section class="page on" id="p-exec">
+  <div class="eyebrow">Command Center</div>
+  <h1>The SAPTA Empire Blueprint</h1>
+  <p class="sub">Seven idle family assets around Visakhapatnam, converted into one interlocking, remotely-operated ecosystem targeting <b>₹100+ crore net worth in 10 years</b>. Every number below is a planning estimate in 2026 rupees — validate locally before committing capital.</p>
+
+  <div class="grid g4" style="margin-top:22px">
+    <div class="card kpi hover"><div class="lbl">Portfolio Value Today</div><div class="val">₹8.2 Cr</div><div class="chg up">est. range ₹6.9 – 10.4 Cr</div></div>
+    <div class="card kpi hover"><div class="lbl">Current Cash Flow</div><div class="val" style="color:var(--red)">₹0 / mo</div><div class="chg dn">100% of assets idle</div></div>
+    <div class="card kpi hover"><div class="lbl">Yr-3 Target Cash Flow</div><div class="val" style="color:var(--em)">₹14–18 L / mo</div><div class="chg up">Model C fully deployed</div></div>
+    <div class="card kpi hover"><div class="lbl">Yr-10 Net Worth Target</div><div class="val">₹100+ Cr</div><div class="chg up">CAGR required ≈ 28%</div></div>
+  </div>
+
+  <h2>The one-slide thesis</h2>
+  <p class="sub2">What a McKinsey engagement letter would say on page 1.</p>
+  <div class="card" style="padding:24px">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center">
+      <span class="flowchip" style="border-color:#A7F3D0;background:#ECFDF5">🌾 10-ac farm = <b>Production engine</b></span><span class="arrow">→</span>
+      <span class="flowchip" style="border-color:#FDE68A;background:#FFFBEB">🏪 1000-gaj main road = <b>Distribution engine</b></span><span class="arrow">→</span>
+      <span class="flowchip" style="border-color:#BFDBFE;background:#EFF6FF">🏠 Duplex + Flat = <b>Hospitality engine</b></span><span class="arrow">→</span>
+      <span class="flowchip" style="border-color:#DDD6FE;background:#F5F3FF">📦 30-cent Sabbavaram = <b>Logistics engine</b></span><span class="arrow">→</span>
+      <span class="flowchip" style="border-color:#E4E7EC">🏦 Plots = <b>Appreciation bank</b></span>
+    </div>
+    <p style="margin-top:16px;color:var(--slate);font-size:13px;text-align:center">The farm produces; the commercial property sells; the homes host the customers; the warehouse stores and ships; the plots compound silently as collateral and future capacity. <b style="color:var(--ink)">No asset works alone.</b></p>
+  </div>
+
+  <h2>Value creation trajectory</h2>
+  <p class="sub2">Projected monthly cash flow and portfolio value under the recommended path (Model B → C → D).</p>
+  <div class="grid g2">
+    <div class="card"><div class="lbl" style="font-size:11px;font-weight:700;color:var(--mute);letter-spacing:1px">MONTHLY CASH FLOW (₹ LAKH)</div><div class="chartbox"><canvas id="ch-cash"></canvas></div></div>
+    <div class="card"><div class="lbl" style="font-size:11px;font-weight:700;color:var(--mute);letter-spacing:1px">PORTFOLIO VALUE (₹ CRORE)</div><div class="chartbox"><canvas id="ch-worth"></canvas></div></div>
+  </div>
+
+  <h2>Where the first rupee comes from — 30-day sprint</h2>
+  <p class="sub2">Four income switches that can be flipped inside a month with almost zero capex.</p>
+  <div class="grid g4">
+    <div class="card hover"><div class="icobox i-blue" style="margin-bottom:10px">🏢</div><b>Yendada flat → furnished rental</b><p style="font-size:12px;color:var(--slate);margin-top:5px">List semi-furnished on NoBroker/99acres + corporate guest-house brokers. Yendada is IT-corridor prime.</p><div style="margin-top:9px"><span class="tag t-em">₹22–30K/mo</span> <span class="tag t-gray">capex ₹0–1.5L</span></div></div>
+    <div class="card hover"><div class="icobox i-em" style="margin-bottom:10px">🏡</div><b>Duplex → long-lease or pilgrim stay</b><p style="font-size:12px;color:var(--slate);margin-top:5px">4BR near Simhachalam temple corridor. Lease whole, or per-room to bank/plant staff.</p><div style="margin-top:9px"><span class="tag t-em">₹25–35K/mo</span> <span class="tag t-gray">capex ₹0–2L</span></div></div>
+    <div class="card hover"><div class="icobox i-gold" style="margin-bottom:10px">📢</div><b>Commercial frontage → hoardings + weekly market</b><p style="font-size:12px;color:var(--slate);margin-top:5px">Bus-stop frontage: 2–3 ad hoardings, phone-pe/paint-brand wall ads, Sunday santa stall rents — before any construction.</p><div style="margin-top:9px"><span class="tag t-em">₹15–40K/mo</span> <span class="tag t-gray">capex ₹0.5L</span></div></div>
+    <div class="card hover"><div class="icobox i-teal" style="margin-bottom:10px">🌾</div><b>Farm → short seasonal lease</b><p style="font-size:12px;color:var(--slate);margin-top:5px">11-month lease of 7 acres to a local paddy/sugarcane tenant while you master-plan the remaining 3 acres.</p><div style="margin-top:9px"><span class="tag t-em">₹10–15K/mo eq.</span> <span class="tag t-gray">capex ₹0</span></div></div>
+  </div>
+  <div class="note green"><b>Total switch-on income: ₹0.7–1.2 lakh/month within 30 days</b> — this funds the caretaker, CCTV, legal cleanup and brand registration before a single rupee of family capital is deployed into construction.</div>
+</section>
+
+<!-- ================= ASSETS ================= -->
+<section class="page" id="p-assets">
+  <div class="eyebrow">Balance Sheet</div>
+  <h1>Asset Portfolio — Seven Pieces, One Board</h1>
+  <p class="sub">Deloitte-style asset audit: location logic, indicative valuation, highest-and-best-use, and the role each asset plays in the ecosystem. Gaj ≈ 9 sq ft (sq yd); 1 cent = 435.6 sq ft.</p>
+
+  <div style="margin-top:20px" class="card">
+    <div class="lbl" style="font-size:11px;font-weight:700;color:var(--mute);letter-spacing:1px;margin-bottom:8px">GEOGRAPHIC LOGIC — THE 40-KM VALUE CORRIDOR</div>
+    <svg viewBox="0 0 860 300" style="width:100%;height:auto" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DBEAFE"/><stop offset="1" stop-color="#BFDBFE"/></linearGradient>
+        <linearGradient id="landg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0FDF4"/><stop offset="1" stop-color="#ECFDF5"/></linearGradient>
+      </defs>
+      <rect width="860" height="300" rx="12" fill="url(#landg)"/>
+      <path d="M660 0 Q 700 120 660 300 L860 300 L860 0 Z" fill="url(#sea)"/>
+      <text x="760" y="150" font-size="12" fill="#3B82F6" font-weight="700" letter-spacing="2">BAY OF BENGAL</text>
+      <path d="M80 250 Q 300 210 640 120" stroke="#94A3B8" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+      <text x="300" y="248" font-size="10" fill="#64748B" font-style="italic">NH-16 / state highway corridor</text>
+      <g font-size="11" font-weight="600" fill="#0B1E3B">
+        <g><circle cx="100" cy="245" r="13" fill="#0E9F6E"/><text x="100" y="249" text-anchor="middle" fill="#fff" font-size="10">1</text><text x="100" y="275" text-anchor="middle">Chodavaram–Vaddadi</text><text x="100" y="288" text-anchor="middle" font-size="9" fill="#64748B">10 ac farm + small plots</text></g>
+        <g><circle cx="235" cy="228" r="11" fill="#B7791F"/><text x="235" y="232" text-anchor="middle" fill="#fff" font-size="10">7</text><text x="235" y="205" text-anchor="middle">Village main road</text><text x="235" y="192" text-anchor="middle" font-size="9" fill="#64748B">1000 gaj commercial</text></g>
+        <g><circle cx="390" cy="205" r="11" fill="#7C3AED"/><text x="390" y="209" text-anchor="middle" fill="#fff" font-size="10">3</text><text x="390" y="235" text-anchor="middle">Sabbavaram</text><text x="390" y="248" text-anchor="middle" font-size="9" fill="#64748B">30 cents · industrial belt</text></g>
+        <g><circle cx="505" cy="172" r="11" fill="#1D4ED8"/><text x="505" y="176" text-anchor="middle" fill="#fff" font-size="10">4</text><text x="505" y="147" text-anchor="middle">Vepagunta–Simhachalam</text><text x="505" y="134" text-anchor="middle" font-size="9" fill="#64748B">4BR duplex · temple corridor</text></g>
+        <g><circle cx="590" cy="200" r="10" fill="#0D9488"/><text x="590" y="204" text-anchor="middle" fill="#fff" font-size="10">2</text><text x="590" y="228" text-anchor="middle">Near Vizag city</text><text x="590" y="241" text-anchor="middle" font-size="9" fill="#64748B">250 gaj urban plot</text></g>
+        <g><circle cx="640" cy="120" r="11" fill="#DC2626"/><text x="640" y="124" text-anchor="middle" fill="#fff" font-size="10">5</text><text x="640" y="96" text-anchor="middle">Yendada</text><text x="640" y="83" text-anchor="middle" font-size="9" fill="#64748B">flat · IT/beach corridor</text></g>
+      </g>
+      <g stroke="#0E9F6E" stroke-width="1.6" fill="none" opacity=".6">
+        <path class="flow-anim" d="M113 240 Q 170 230 224 228"/>
+        <path class="flow-anim" d="M247 224 Q 320 212 379 206"/>
+        <path class="flow-anim" d="M401 200 Q 450 185 494 175"/>
+        <path class="flow-anim" d="M516 168 Q 580 140 629 124"/>
+      </g>
+      <text x="30" y="36" font-size="13" font-weight="800" fill="#0B1E3B">RURAL PRODUCTION</text>
+      <text x="30" y="52" font-size="10" fill="#64748B">low land cost · farm output</text>
+      <text x="560" y="36" font-size="13" font-weight="800" fill="#0B1E3B" text-anchor="end">URBAN CONSUMPTION</text>
+      <text x="560" y="52" font-size="10" fill="#64748B" text-anchor="end">high yields · premium customers</text>
+    </svg>
+    <p style="font-size:12px;color:var(--slate);margin-top:8px">The portfolio naturally spans the <b>rural-production → urban-consumption</b> gradient. Value flows left to right (produce, goods, experiences); cash flows right to left. This is the same geographic arbitrage Amazon runs between fulfilment centers and cities.</p>
+  </div>
+
+  <h2>Asset register &amp; highest-and-best-use</h2>
+  <p class="sub2">Indicative values from typical 2025–26 asking rates in these micro-markets — commission a licensed valuer before leverage decisions.</p>
+  <div class="twrap pad"><table>
+    <tr><th>#</th><th>Asset</th><th>Size</th><th>Micro-market logic</th><th>Est. value</th><th>Ecosystem role</th><th>Phase-1 use</th></tr>
+    <tr><td><b>1</b></td><td><b>Agricultural land</b><br><span style="color:var(--mute);font-size:11px">Chodavaram–Vaddadi, near main road</span></td><td class="num">10 acres</td><td>Fertile belt, sugarcane/paddy zone; near-road access = agritourism viable</td><td class="num"><b>₹1.8–2.5 Cr</b><br><span style="color:var(--mute);font-size:11px">₹18–25L/ac</span></td><td><span class="tag t-em">PRODUCTION</span></td><td>Orchard + poly-house + farm-stay master plan</td></tr>
+    <tr><td><b>2</b></td><td><b>Urban plot</b><br><span style="color:var(--mute);font-size:11px">near Vizag city</span></td><td class="num">250 gaj<br>(~2,250 sqft)</td><td>City-fringe residential; steady appreciation with VMRDA expansion</td><td class="num"><b>₹0.6–1.0 Cr</b></td><td><span class="tag t-gray">LAND BANK</span></td><td>Hold; collateral for Phase-2 loan; later G+3 rental</td></tr>
+    <tr><td><b>3</b></td><td><b>Sabbavaram land</b><br><span style="color:var(--mute);font-size:11px">30 cents ≈ 13,068 sqft</span></td><td class="num">30 cents</td><td>Industrial corridor (Achutapuram/Atchutapuram SEZ side); trucking demand</td><td class="num"><b>₹0.5–0.8 Cr</b></td><td><span class="tag t-purple">LOGISTICS</span></td><td>Fenced truck/equipment yard → PEB warehouse</td></tr>
+    <tr><td><b>4</b></td><td><b>Duplex house, 4BR</b><br><span style="color:var(--mute);font-size:11px">Vepagunta–Simhachalam</span></td><td class="num">4 BR</td><td>Temple pilgrimage corridor + suburban families; strong stay demand</td><td class="num"><b>₹0.9–1.3 Cr</b></td><td><span class="tag t-blue">HOSPITALITY</span></td><td>Immediate lease → later premium pilgrim homestay</td></tr>
+    <tr><td><b>5</b></td><td><b>Apartment flat</b><br><span style="color:var(--mute);font-size:11px">Yendada</span></td><td class="num">1 flat</td><td>Premium IT/beach corridor (Rushikonda tech park catchment)</td><td class="num"><b>₹0.8–1.1 Cr</b></td><td><span class="tag t-blue">HOSPITALITY</span></td><td>Furnished corporate rental → service-apartment brand</td></tr>
+    <tr><td><b>6</b></td><td><b>Small plots ×3</b><br><span style="color:var(--mute);font-size:11px">around Chodavaram</span></td><td class="num">200+300+400 gaj</td><td>Village-town growth ring; cheap to activate</td><td class="num"><b>₹0.35–0.6 Cr</b></td><td><span class="tag t-gray">LAND BANK</span></td><td>Nursery retail point, parking, staff quarters — or hold</td></tr>
+    <tr><td><b>7</b></td><td><b>Commercial main-road</b><br><span style="color:var(--mute);font-size:11px">village main rd, bus stop in front, 6–8 family co-owners</span></td><td class="num">~1000 gaj<br>(~9,000 sqft)</td><td>Bus-stop frontage + heavy footfall = best retail location in the village</td><td class="num"><b>₹2.0–3.5 Cr</b></td><td><span class="tag t-gold">DISTRIBUTION</span></td><td>Ads/stalls now → SAPTA Square commercial hub</td></tr>
+  </table></div>
+
+  <div class="note"><b>⚠ Co-ownership is the #1 legal risk in this portfolio.</b> Asset 7 has 6–8 family owners. Nothing permanent gets built there until a registered <b>Family Settlement / Joint Development MOU</b> defines shares, revenue split and exit rules. See Legal &amp; Tax section — this is Day-1 work.</div>
+
+  <h2>Portfolio composition</h2>
+  <div class="grid g2">
+    <div class="card"><div class="lbl" style="font-size:11px;font-weight:700;color:var(--mute);letter-spacing:1px">VALUE MIX BY ASSET (MID-POINT, ₹ CR)</div><div class="chartbox"><canvas id="ch-mix"></canvas></div></div>
+    <div class="card">
+      <div class="lbl" style="font-size:11px;font-weight:700;color:var(--mute);letter-spacing:1px;margin-bottom:10px">STRATEGIC ROLE SCORECARD</div>
+      <table>
+        <tr><th>Asset</th><th>Income speed</th><th>Appreciation</th><th>Automation fit</th></tr>
+        <tr><td>Yendada flat</td><td><div class="score"><div class="bar" style="width:70px"><i style="width:95%"></i></div>9.5</div></td><td><div class="score"><div class="bar b-blue" style="width:70px"><i style="width:80%"></i></div>8</div></td><td><div class="score"><div class="bar b-gold" style="width:70px"><i style="width:90%"></i></div>9</div></td></tr>
+        <tr><td>Duplex Vepagunta</td><td><div class="score"><div class="bar" style="width:70px"><i style="width:90%"></i></div>9</div></td><td><div class="score"><div class="bar b-blue" style="width:70px"><i style="width:70%"></i></div>7</div></td><td><div class="score"><div class="bar b-gold" style="width:70px"><i style="width:85%"></i></div>8.5</div></td></tr>
+        <tr><td>Commercial 1000 gaj</td><td><div class="score"><div class="bar" style="width:70px"><i style="width:75%"></i></div>7.5</div></td><td><div class="score"><div class="bar b-blue" style="width:70px"><i style="width:90%"></i></div>9</div></td><td><div class="score"><div class="bar b-gold" style="width:70px"><i style="width:80%"></i></div>8</div></td></tr>
+        <tr><td>10-ac farm</td><td><div class="score"><div class="bar" style="width:70px"><i style="width:50%"></i></div>5</div></td><td><div class="score"><div class="bar b-blue" style="width:70px"><i style="width:85%"></i></div>8.5</div></td><td><div class="score"><div class="bar b-gold" style="width:70px"><i style="width:65%"></i></div>6.5</div></td></tr>
+        <tr><td>Sabbavaram 30c</td><td><div class="score"><div class="bar" style="width:70px"><i style="width:60%"></i></div>6</div></td><td><div class="score"><div class="bar b-blue" style="width:70px"><i style="width:88%"></i></div>8.8</div></td><td><div class="score"><div class="bar b-gold" style="width:70px"><i style="width:92%"></i></div>9.2</div></td></tr>
+        <tr><td>Urban plot + small plots</td><td><div class="score"><div class="bar" style="width:70px"><i style="width:25%"></i></div>2.5</div></td><td><div class="score"><div class="bar b-blue" style="width:70px"><i style="width:82%"></i></div>8.2</div></td><td><div class="score"><div class="bar b-gold" style="width:70px"><i style="width:95%"></i></div>9.5</div></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODELS ================= -->
+<section class="page" id="p-models">
+  <div class="eyebrow">Capital Strategy</div>
+  <h1>Five Business Models — Choose Your Ambition</h1>
+  <p class="sub">Bain-style investment ladder. Each model is complete and self-funding; each rung uses the cash flow and collateral of the previous one. <b>Recommended path: start B, graduate to C in month 9–12, evaluate D at year 3.</b></p>
+
+  <div class="tabs" id="modeltabs"></div>
+  <div id="modelbody"></div>
+
+  <h2>Side-by-side comparison</h2>
+  <div class="twrap pad"><table id="modelcompare"></table></div>
+
+  <h2>How the ladder compounds</h2>
+  <div class="card">
+    <svg viewBox="0 0 880 240" style="width:100%;height:auto">
+      <defs><linearGradient id="stair" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0E9F6E"/><stop offset="1" stop-color="#0D9488"/></linearGradient></defs>
+      <g font-size="11" font-weight="600">
+        <rect x="30" y="185" width="140" height="35" rx="8" fill="url(#stair)" opacity=".45"/><text x="100" y="207" text-anchor="middle" fill="#fff">A · ₹12L</text>
+        <rect x="195" y="155" width="140" height="65" rx="8" fill="url(#stair)" opacity=".6"/><text x="265" y="192" text-anchor="middle" fill="#fff">B · ₹55L</text>
+        <rect x="360" y="115" width="140" height="105" rx="8" fill="url(#stair)" opacity=".75"/><text x="430" y="172" text-anchor="middle" fill="#fff">C · ₹1.6 Cr</text>
+        <rect x="525" y="70" width="140" height="150" rx="8" fill="url(#stair)" opacity=".88"/><text x="595" y="149" text-anchor="middle" fill="#fff">D · ₹3.5 Cr</text>
+        <rect x="690" y="25" width="140" height="195" rx="8" fill="url(#stair)"/><text x="760" y="126" text-anchor="middle" fill="#fff">E · ₹8 Cr+</text>
+      </g>
+      <g font-size="10" fill="#475467">
+        <text x="100" y="178" text-anchor="middle">rent + lease income</text>
+        <text x="265" y="148" text-anchor="middle">funds orchard + stays</text>
+        <text x="430" y="108" text-anchor="middle">funds SAPTA Square</text>
+        <text x="595" y="63" text-anchor="middle">funds resort + warehouse</text>
+        <text x="760" y="18" text-anchor="middle">institutional scale · exits</text>
+      </g>
+      <g stroke="#B7791F" stroke-width="2" fill="none" marker-end="none">
+        <path class="flow-anim" d="M170 185 C 185 175 185 175 195 168"/>
+        <path class="flow-anim" d="M335 155 C 350 140 350 140 360 130"/>
+        <path class="flow-anim" d="M500 115 C 515 100 515 100 525 85"/>
+        <path class="flow-anim" d="M665 70 C 680 55 680 55 690 40"/>
+      </g>
+    </svg>
+    <p style="font-size:12px;color:var(--slate)">Each model's <b>free cash flow + enhanced collateral value</b> finances 40–60% of the next rung, so family capital injection stays small after Model B. This is the Bain "buy-build-leverage-repeat" playbook applied to a family balance sheet.</p>
+  </div>
+</section>
+<!-- ================= IDEA BANK ================= -->
+<section class="page" id="p-ideas">
+  <div class="eyebrow">Opportunity Universe</div>
+  <h1>Idea Bank — 185 Business Ideas Across 7 Assets</h1>
+  <p class="sub">Every viable use we could design for each property, scored on capex, monthly profit potential, automation fit (how remotely it can run, 1–10) and difficulty. Filter by property; sort mentally by your appetite. Ideas marked ★ are the ones pulled into the recommended ecosystem.</p>
+  <div class="tabs" id="ideatabs"></div>
+  <div class="grid g3" style="margin-bottom:14px" id="ideastats"></div>
+  <div class="twrap pad"><table id="ideatable"></table></div>
+  <div class="note blue"><b>How to read automation score:</b> 9–10 = fully remote (rent, ads, storage — money arrives via UPI/bank with near-zero decisions). 6–8 = remote with one local caretaker + cameras + SOPs. 3–5 = needs a trusted on-ground manager. 1–2 = owner-operated — avoid, you live abroad.</div>
+</section>
+
+<!-- ================= ECOSYSTEM ================= -->
+<section class="page" id="p-eco">
+  <div class="eyebrow">The Master Strategy</div>
+  <h1>The SAPTA Ecosystem — Best Combination, Not Best Businesses</h1>
+  <p class="sub">The winning move is not picking the 7 highest-ROI ideas. It is picking the 12 ideas that <b>feed each other</b> — where the farm's output becomes the store's inventory, the store's footfall becomes the farm-stay's guests, and every guest becomes a subscriber. One customer, monetized seven times.</p>
+
+  <h2>The value flywheel</h2>
+  <p class="sub2">Follow the arrows: produce → process → retail → experience → media → subscription → export. Each loop lowers the cost of the next.</p>
+  <div class="card" style="padding:10px">
+  <svg viewBox="0 0 900 620" style="width:100%;height:auto" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gEm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E9F6E"/><stop offset="1" stop-color="#0D9488"/></linearGradient>
+      <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D97706"/><stop offset="1" stop-color="#B7791F"/></linearGradient>
+      <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient>
+      <linearGradient id="gPur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+      <linearGradient id="gNavy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E3A5F"/><stop offset="1" stop-color="#0B1E3B"/></linearGradient>
+      <marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#94A3B8"/></marker>
+      <filter id="ds" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#101828" flood-opacity=".18"/></filter>
+    </defs>
+    <style>.nd{filter:url(#ds)} .nt{font:700 12px sans-serif;fill:#fff} .ns{font:500 9.5px sans-serif;fill:rgba(255,255,255,.82)} .lk{stroke:#94A3B8;stroke-width:1.8;fill:none;marker-end:url(#ah)} .ll{font:600 9px sans-serif;fill:#64748B}</style>
+    <!-- center -->
+    <g class="nd"><circle cx="450" cy="310" r="62" fill="url(#gNavy)"/><text x="450" y="300" text-anchor="middle" class="nt" font-size="14">SAPTA</text><text x="450" y="316" text-anchor="middle" class="ns">Brand · Data · CRM</text><text x="450" y="330" text-anchor="middle" class="ns">one customer, 7 revenues</text></g>
+    <!-- ring nodes -->
+    <g class="nd"><rect x="70" y="60" width="170" height="64" rx="14" fill="url(#gEm)"/><text x="155" y="86" text-anchor="middle" class="nt">🌾 SAPTA Farms</text><text x="155" y="102" text-anchor="middle" class="ns">mango · dragon fruit · veggies</text><text x="155" y="114" text-anchor="middle" class="ns">10-ac Chodavaram</text></g>
+    <g class="nd"><rect x="365" y="30" width="170" height="64" rx="14" fill="url(#gEm)"/><text x="450" y="56" text-anchor="middle" class="nt">🍯 Processing Unit</text><text x="450" y="72" text-anchor="middle" class="ns">pickles · pulps · cold-press oils</text><text x="450" y="84" text-anchor="middle" class="ns">PMFME 35% subsidy</text></g>
+    <g class="nd"><rect x="660" y="60" width="170" height="64" rx="14" fill="url(#gGold)"/><text x="745" y="86" text-anchor="middle" class="nt">🏪 SAPTA Square</text><text x="745" y="102" text-anchor="middle" class="ns">retail + cloud kitchen + agri store</text><text x="745" y="114" text-anchor="middle" class="ns">1000-gaj main road</text></g>
+    <g class="nd"><rect x="700" y="278" width="170" height="64" rx="14" fill="url(#gBlue)"/><text x="785" y="304" text-anchor="middle" class="nt">🏨 SAPTA Stays</text><text x="785" y="320" text-anchor="middle" class="ns">farm-stay · duplex homestay</text><text x="785" y="332" text-anchor="middle" class="ns">Yendada service apt</text></g>
+    <g class="nd"><rect x="660" y="490" width="170" height="64" rx="14" fill="url(#gBlue)"/><text x="745" y="516" text-anchor="middle" class="nt">🎪 Events &amp; Retreats</text><text x="745" y="532" text-anchor="middle" class="ns">weddings · corporate offsites</text><text x="745" y="544" text-anchor="middle" class="ns">school farm tours</text></g>
+    <g class="nd"><rect x="365" y="525" width="170" height="64" rx="14" fill="url(#gPur)"/><text x="450" y="551" text-anchor="middle" class="nt">📱 Media Engine</text><text x="450" y="567" text-anchor="middle" class="ns">YouTube · Reels · drone films</text><text x="450" y="579" text-anchor="middle" class="ns">zero-cost customer acquisition</text></g>
+    <g class="nd"><rect x="70" y="490" width="170" height="64" rx="14" fill="url(#gPur)"/><text x="155" y="516" text-anchor="middle" class="nt">📦 Subscription + D2C</text><text x="155" y="532" text-anchor="middle" class="ns">weekly organic boxes · e-comm</text><text x="155" y="544" text-anchor="middle" class="ns">exports (GI mango pulp)</text></g>
+    <g class="nd"><rect x="30" y="278" width="170" height="64" rx="14" fill="url(#gPur)"/><text x="115" y="304" text-anchor="middle" class="nt">🚚 Logistics Node</text><text x="115" y="320" text-anchor="middle" class="ns">Sabbavaram cold-room + storage</text><text x="115" y="332" text-anchor="middle" class="ns">fulfils D2C + retail</text></g>
+    <!-- ring links -->
+    <path class="lk flow-anim" d="M240 84 C 300 62 320 58 362 58"/><text x="288" y="52" class="ll">produce →</text>
+    <path class="lk flow-anim" d="M538 58 C 600 60 615 68 657 82"/><text x="580" y="48" class="ll">SKUs →</text>
+    <path class="lk flow-anim" d="M775 127 C 790 175 792 220 788 274"/><text x="800" y="200" class="ll">footfall→guests</text>
+    <path class="lk flow-anim" d="M786 345 C 780 400 770 440 752 487"/><text x="792" y="425" class="ll">guests→events</text>
+    <path class="lk flow-anim" d="M657 530 C 610 545 590 550 538 553"/><text x="580" y="575" class="ll">content ←</text>
+    <path class="lk flow-anim" d="M362 553 C 310 550 290 545 243 532"/><text x="268" y="575" class="ll">audience→subs</text>
+    <path class="lk flow-anim" d="M118 487 C 105 440 102 395 108 345"/><text x="8" y="425" class="ll">orders→fulfil</text>
+    <path class="lk flow-anim" d="M112 275 C 110 210 118 165 143 127"/><text x="30" y="200" class="ll">inputs back</text>
+    <!-- spokes to hub -->
+    <g stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3 4" fill="none">
+      <path d="M212 124 L 402 272"/><path d="M450 97 L 450 245"/><path d="M688 124 L 500 272"/>
+      <path d="M697 310 L 515 310"/><path d="M672 490 L 497 355"/><path d="M450 522 L 450 375"/>
+      <path d="M228 490 L 403 355"/><path d="M203 310 L 385 310"/>
+    </g>
+  </svg>
+  </div>
+
+  <h2>One customer, monetized seven times</h2>
+  <div class="card" style="padding:22px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center">
+      <span class="flowchip">👨‍👩‍👧 Vizag family sees a drone Reel</span><span class="arrow">→</span>
+      <span class="flowchip">books weekend farm-stay ₹6K</span><span class="arrow">→</span>
+      <span class="flowchip">eats farm-to-table lunch ₹1.5K</span><span class="arrow">→</span>
+      <span class="flowchip">buys mangoes &amp; pickles ₹2K</span><span class="arrow">→</span>
+      <span class="flowchip">joins weekly veggie box ₹2.4K/mo</span><span class="arrow">→</span>
+      <span class="flowchip">books kid's birthday event ₹25K</span><span class="arrow">→</span>
+      <span class="flowchip">refers 3 families via WhatsApp</span>
+    </div>
+    <p style="text-align:center;margin-top:14px;font-size:13px;color:var(--slate)">Lifetime value of one acquired family: <b style="color:var(--em)">₹45–80K/year</b> vs ≈ ₹150 acquisition cost via organic Reels. This LTV:CAC ratio is what makes the ecosystem worth 3–4× the sum of its parts.</p>
+  </div>
+
+  <h2>Asset-to-asset support matrix</h2>
+  <p class="sub2">Amazon thinking: every property must subsidize, feed, or de-risk at least two others.</p>
+  <div class="twrap pad"><table>
+    <tr><th>From ↓ supports →</th><th>Farm</th><th>SAPTA Square</th><th>Stays (duplex+flat)</th><th>Logistics (Sabbavaram)</th><th>Land bank</th></tr>
+    <tr><td><b>Farm</b></td><td style="background:#F8FAFC">—</td><td>produce, dairy, eggs to store &amp; kitchen</td><td>farm-stay venue, guest experiences</td><td>crops needing cold-room fill it</td><td>farm brand raises area land values</td></tr>
+    <tr><td><b>SAPTA Square</b></td><td>retail outlet for 100% of output</td><td style="background:#F8FAFC">—</td><td>walk-in customers become stay guests</td><td>store inventory buffer</td><td>anchors village commercial rates ↑</td></tr>
+    <tr><td><b>Stays</b></td><td>guests buy produce + tours</td><td>guests routed to store &amp; kitchen</td><td style="background:#F8FAFC">—</td><td>—</td><td>hospitality brand lifts plot values</td></tr>
+    <tr><td><b>Logistics</b></td><td>cold storage stops distress sales</td><td>stocks store, enables D2C</td><td>linen/supplies hub</td><td style="background:#F8FAFC">—</td><td>industrial rent = steady base income</td></tr>
+    <tr><td><b>Land bank</b></td><td>collateral for orchard loans</td><td>collateral for construction loan</td><td>staff quarters option</td><td>expansion land</td><td style="background:#F8FAFC">—</td></tr>
+  </table></div>
+
+  <h2>Why this combination wins</h2>
+  <div class="grid g3">
+    <div class="card hover"><div class="icobox i-em" style="margin-bottom:8px">🔁</div><b>Internal transfer pricing</b><p style="font-size:12px;color:var(--slate);margin-top:4px">The kitchen buys vegetables at farm cost, not mandi price — a permanent 30–40% gross-margin edge over any standalone restaurant in the region.</p></div>
+    <div class="card hover"><div class="icobox i-gold" style="margin-bottom:8px">🛡️</div><b>Diversified cash flow</b><p class="sub2" style="font-size:12px;color:var(--slate);margin-top:4px">Rent (stable) + retail (daily) + agri (seasonal) + events (spiky) + subscriptions (recurring) — no single failure can sink the system.</p></div>
+    <div class="card hover"><div class="icobox i-blue" style="margin-bottom:8px">📈</div><b>Every rupee builds the brand</b><p style="font-size:12px;color:var(--slate);margin-top:4px">A wedding shot on the farm is also a marketing film. A subscriber box is also a sampling channel. Marketing cost trends toward zero.</p></div>
+  </div>
+</section>
+<!-- ================= FINANCIAL ENGINE ================= -->
+<section class="page" id="p-fin">
+  <div class="eyebrow">Chartered Accountant Desk</div>
+  <h1>Financial Engine — Unit Economics of Every Flagship Business</h1>
+  <p class="sub">Full build-out economics for the 10 businesses inside the recommended ecosystem (Model C scale). IRR computed over 10 years including terminal asset value. All figures ₹, planning estimates — commission local quotes before sanctioning.</p>
+  <div id="fincards"></div>
+
+  <h2>Funding stack — where the money comes from</h2>
+  <div class="grid g2">
+    <div class="card">
+      <div class="lbl" style="font-size:11px;font-weight:700;color:var(--mute);letter-spacing:1px;margin-bottom:10px">MODEL C CAPITAL STACK (₹1.6 CR)</div>
+      <div class="chartbox"><canvas id="ch-fund"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="lbl" style="font-size:11px;font-weight:700;color:var(--mute);letter-spacing:1px;margin-bottom:10px">GOVERNMENT SUBSIDY MAP (VERIFY CURRENT RATES)</div>
+      <table>
+        <tr><th>Scheme</th><th>For</th><th>Benefit</th></tr>
+        <tr><td><b>MIDH / APMIP</b></td><td>Drip irrigation, orchard, poly-house</td><td class="num">40–50% subsidy (poly-house up to 50%)</td></tr>
+        <tr><td><b>PM-KUSUM</b></td><td>Solar pump + grid-tied solar</td><td class="num">~60% subsidy on pumps</td></tr>
+        <tr><td><b>PMFME</b></td><td>Food processing unit (pickles, pulp)</td><td class="num">35% credit-linked subsidy, cap ₹10L</td></tr>
+        <tr><td><b>AIF (Agri Infra Fund)</b></td><td>Cold room, warehouse, sorting unit</td><td class="num">3% interest subvention, 7 yrs</td></tr>
+        <tr><td><b>NABARD schemes</b></td><td>Dairy, goat, poultry, rural godown</td><td class="num">25–33% back-ended subsidy</td></tr>
+        <tr><td><b>Mudra / CGTMSE</b></td><td>Cloud kitchen, store fit-out</td><td class="num">collateral-free loans to ₹10L–2Cr</td></tr>
+        <tr><td><b>AP Tourism policy</b></td><td>Farm-stay / rural tourism units</td><td class="num">state incentives — check current AP policy</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="note"><b>CA guardrails:</b> keep agricultural income (tax-exempt u/s 10(1)) in a separate books-of-account trail from business income (farm-stay, retail = taxable). Register one GSTIN per operating entity once turnover crosses thresholds; food retail needs FSSAI; stays need local trade license + tourism registration. Never co-mingle the 6-8-owner property's cash with your own entities.</div>
+</section>
+
+<!-- ================= ROADMAP ================= -->
+<section class="page" id="p-road">
+  <div class="eyebrow">Execution</div>
+  <h1>Roadmap — Day 1 to Year 10</h1>
+  <p class="sub">A construction-PM grade schedule. Rule: <b>income switches on before concrete is poured</b>, and no phase starts until the previous phase's cash flow is verified for 60 days.</p>
+  <div id="timeline"></div>
+
+  <h2>Phase-gate criteria</h2>
+  <div class="twrap pad"><table>
+    <tr><th>Gate</th><th>You may proceed to…</th><th>Only when…</th></tr>
+    <tr><td><b>G1</b> (Day 45)</td><td>Orchard planting + duplex renovation</td><td>Rentals live ≥ ₹50K/mo · caretaker hired · legal title files verified · family MOU signed</td></tr>
+    <tr><td><b>G2</b> (Month 8)</td><td>SAPTA Square construction</td><td>Farm-stay pilot ≥ 55% weekend occupancy · co-owner JDA registered · bank sanction in hand</td></tr>
+    <tr><td><b>G3</b> (Year 2)</td><td>Warehouse + processing unit</td><td>Square ≥ 80% leased · D2C ≥ 300 orders/mo · combined FCF ≥ ₹6L/mo</td></tr>
+    <tr><td><b>G4</b> (Year 4)</td><td>Resort expansion / Model D</td><td>Brand NPS ≥ 60 · debt service coverage ≥ 1.8× · professional GM hired</td></tr>
+  </table></div>
+</section>
+
+<!-- ================= ORG ================= -->
+<section class="page" id="p-org">
+  <div class="eyebrow">People System</div>
+  <h1>Remote Organization — Runs Without You in the Room</h1>
+  <p class="sub">Owners abroad = you are the <b>board, not the manager</b>. Design principle: every role has a deputy, every task has an SOP, every rupee has a digital trail, every decision above ₹25K reaches your phone.</p>
+
+  <div class="card" style="margin-top:18px;padding:12px">
+  <svg viewBox="0 0 920 470" style="width:100%;height:auto">
+    <defs><filter id="ds2" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#101828" flood-opacity=".15"/></filter></defs>
+    <style>.ob{filter:url(#ds2)} .ot{font:700 11.5px sans-serif;fill:#fff} .os{font:500 9px sans-serif;fill:rgba(255,255,255,.85)} .ot2{font:700 11px sans-serif;fill:#0B1E3B} .os2{font:500 9px sans-serif;fill:#64748B} .ol{stroke:#CBD5E1;stroke-width:1.6;fill:none}</style>
+    <!-- board -->
+    <g class="ob"><rect x="360" y="15" width="200" height="52" rx="12" fill="#0B1E3B"/><text x="460" y="37" text-anchor="middle" class="ot">FAMILY BOARD (Abroad)</text><text x="460" y="53" text-anchor="middle" class="os">strategy · capital · weekly video review</text></g>
+    <path class="ol" d="M460 67 V 97"/>
+    <!-- CEO -->
+    <g class="ob"><rect x="350" y="97" width="220" height="52" rx="12" fill="#0E9F6E"/><text x="460" y="119" text-anchor="middle" class="ot">GENERAL MANAGER (Vizag)</text><text x="460" y="135" text-anchor="middle" class="os">the ONE trusted full-time hire · ₹45–60K/mo</text></g>
+    <path class="ol" d="M460 149 V 172 M120 172 H 800 M120 172 V 196 M290 172 V 196 M460 172 V 196 M630 172 V 196 M800 172 V 196"/>
+    <!-- 5 pillars -->
+    <g class="ob"><rect x="40" y="196" width="160" height="50" rx="10" fill="#0D9488"/><text x="120" y="216" text-anchor="middle" class="ot">Farm Ops Lead</text><text x="120" y="231" text-anchor="middle" class="os">agronomy · labour · harvest</text></g>
+    <g class="ob"><rect x="210" y="196" width="160" height="50" rx="10" fill="#B7791F"/><text x="290" y="216" text-anchor="middle" class="ot">Retail &amp; Kitchen Lead</text><text x="290" y="231" text-anchor="middle" class="os">SAPTA Square · cloud kitchen</text></g>
+    <g class="ob"><rect x="380" y="196" width="160" height="50" rx="10" fill="#1D4ED8"/><text x="460" y="216" text-anchor="middle" class="ot">Hospitality Lead</text><text x="460" y="231" text-anchor="middle" class="os">stays · events · guest ops</text></g>
+    <g class="ob"><rect x="550" y="196" width="160" height="50" rx="10" fill="#7C3AED"/><text x="630" y="216" text-anchor="middle" class="ot">Digital &amp; AI Cell</text><text x="630" y="231" text-anchor="middle" class="os">remote · marketing · automation</text></g>
+    <g class="ob"><rect x="720" y="196" width="160" height="50" rx="10" fill="#475467"/><text x="800" y="216" text-anchor="middle" class="ot">Finance &amp; Compliance</text><text x="800" y="231" text-anchor="middle" class="os">outsourced CA firm · audits</text></g>
+    <!-- level 3 -->
+    <path class="ol" d="M120 246 V 268 M290 246 V 268 M460 246 V 268 M630 246 V 268 M800 246 V 268"/>
+    <g>
+      <g class="ob"><rect x="40" y="268" width="160" height="120" rx="10" fill="#fff" stroke="#E4E7EC"/><text x="120" y="288" text-anchor="middle" class="ot2">On-ground</text><text x="120" y="306" text-anchor="middle" class="os2">Farm caretaker couple (live-in)</text><text x="120" y="321" text-anchor="middle" class="os2">4–6 seasonal labourers</text><text x="120" y="336" text-anchor="middle" class="os2">Drip/solar AMC vendor</text><text x="120" y="351" text-anchor="middle" class="os2">Agronomist (retainer, monthly)</text><text x="120" y="366" text-anchor="middle" class="os2">Security: cameras + village guard</text></g>
+      <g class="ob"><rect x="210" y="268" width="160" height="120" rx="10" fill="#fff" stroke="#E4E7EC"/><text x="290" y="288" text-anchor="middle" class="ot2">On-ground</text><text x="290" y="306" text-anchor="middle" class="os2">Store supervisor + 2 staff</text><text x="290" y="321" text-anchor="middle" class="os2">Kitchen: 2 cooks + helper</text><text x="290" y="336" text-anchor="middle" class="os2">Tenant shops (self-managed)</text><text x="290" y="351" text-anchor="middle" class="os2">POS + CCTV audited remotely</text><text x="290" y="366" text-anchor="middle" class="os2">Daily cash → UPI same-day</text></g>
+      <g class="ob"><rect x="380" y="268" width="160" height="120" rx="10" fill="#fff" stroke="#E4E7EC"/><text x="460" y="288" text-anchor="middle" class="ot2">On-ground</text><text x="460" y="306" text-anchor="middle" class="os2">Duplex/flat housekeeper (part-time)</text><text x="460" y="321" text-anchor="middle" class="os2">Farm-stay host couple</text><text x="460" y="336" text-anchor="middle" class="os2">Event vendor panel (3 caterers,</text><text x="460" y="349" text-anchor="middle" class="os2">2 decorators, 1 sound)</text><text x="460" y="366" text-anchor="middle" class="os2">Smart locks + guest self-check-in</text></g>
+      <g class="ob"><rect x="550" y="268" width="160" height="120" rx="10" fill="#fff" stroke="#E4E7EC"/><text x="630" y="288" text-anchor="middle" class="ot2">Fully remote</text><text x="630" y="306" text-anchor="middle" class="os2">Social media freelancer (Vizag)</text><text x="630" y="321" text-anchor="middle" class="os2">n8n/WhatsApp bot developer</text><text x="630" y="336" text-anchor="middle" class="os2">Drone videographer (per shoot)</text><text x="630" y="351" text-anchor="middle" class="os2">Family member = product owner</text><text x="630" y="366" text-anchor="middle" class="os2">AI agents (support, follow-ups)</text></g>
+      <g class="ob"><rect x="720" y="268" width="160" height="120" rx="10" fill="#fff" stroke="#E4E7EC"/><text x="800" y="288" text-anchor="middle" class="ot2">Outsourced</text><text x="800" y="306" text-anchor="middle" class="os2">CA firm: books, GST, TDS, payroll</text><text x="800" y="321" text-anchor="middle" class="os2">Lawyer on retainer (property)</text><text x="800" y="336" text-anchor="middle" class="os2">Insurance broker (annual)</text><text x="800" y="351" text-anchor="middle" class="os2">Surprise stock audit — quarterly</text><text x="800" y="366" text-anchor="middle" class="os2">Internal audit by 2nd CA — yearly</text></g>
+    </g>
+    <g><rect x="285" y="415" width="350" height="40" rx="10" fill="#FEF3C7" stroke="#FDE68A"/><text x="460" y="433" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">Anti-fraud rule: money, records and keys</text><text x="460" y="447" text-anchor="middle" font-size="10" fill="#92400E">are never held by the same person</text></g>
+  </svg>
+  </div>
+
+  <h2>Payroll &amp; control design</h2>
+  <div class="grid g2">
+    <div class="card"><b>Steady-state monthly payroll (Model C)</b>
+      <table style="margin-top:8px">
+        <tr><th>Role</th><th>Count</th><th>₹/mo</th></tr>
+        <tr><td>General Manager</td><td class="num">1</td><td class="num">50,000</td></tr>
+        <tr><td>Ops leads (farm, retail, hospitality)</td><td class="num">3</td><td class="num">75,000</td></tr>
+        <tr><td>Ground staff & caretakers</td><td class="num">8–10</td><td class="num">1,20,000</td></tr>
+        <tr><td>Digital freelancers + bot maintenance</td><td class="num">2–3</td><td class="num">35,000</td></tr>
+        <tr><td>CA + legal retainers</td><td class="num">—</td><td class="num">18,000</td></tr>
+        <tr><td><b>Total people cost</b></td><td></td><td class="num"><b>≈ 3.0 L/mo</b></td></tr>
+      </table>
+    </div>
+    <div class="card"><b>The 5 remote-control locks</b>
+      <ul class="clean" style="margin-top:8px">
+        <li><b>Money lock:</b> all revenue lands in entity bank accounts via UPI QR/payment gateway; petty cash capped at ₹10K, replenished only against photographed vouchers.</li>
+        <li><b>Eyes lock:</b> 24×7 cloud CCTV at farm gate, store POS, stay entrances; AI motion alerts to owner's phone.</li>
+        <li><b>Data lock:</b> every booking, sale and expense enters Airtable the day it happens; GM's dashboard is the same one you see abroad.</li>
+        <li><b>Approval lock:</b> spends > ₹25K need owner tap-approval in WhatsApp; vendor payments only by bank transfer to registered vendors.</li>
+        <li><b>Audit lock:</b> quarterly surprise physical audit by the CA firm; annual internal audit by a second firm; mystery-guest stay every quarter.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOP ================= -->
+<section class="page" id="p-sop">
+  <div class="eyebrow">Operating Discipline</div>
+  <h1>SOP Library — 12 Standard Operating Procedures</h1>
+  <p class="sub">Every SOP lives as a WhatsApp-shareable checklist in Telugu + English, with photo-proof requirements. A task without a photo timestamp did not happen. Expand each SOP.</p>
+  <div id="soplist" style="margin-top:18px"></div>
+</section>
+<!-- ================= AI ================= -->
+<section class="page" id="p-ai">
+  <div class="eyebrow">Systems Architecture</div>
+  <h1>AI Automation Grid — The Business Runs on Software</h1>
+  <p class="sub">Target: <b>90% of routine decisions never touch a human.</b> Total stack cost ≈ ₹8–15K/month — cheaper than half a receptionist, works 24×7 in Telugu, Hindi and English.</p>
+
+  <div class="card" style="margin-top:18px;padding:12px">
+  <svg viewBox="0 0 920 360" style="width:100%;height:auto">
+    <style>.st{font:700 11px sans-serif;fill:#fff}.ss{font:500 9px sans-serif;fill:rgba(255,255,255,.85)}.sl{stroke:#94A3B8;stroke-width:1.5;fill:none;stroke-dasharray:5 4;animation:dashmove 1.6s linear infinite}</style>
+    <text x="20" y="28" font-size="11" font-weight="800" fill="#98A2B3" letter-spacing="2">LAYER 1 · CAPTURE</text>
+    <g><rect x="20" y="40" width="200" height="66" rx="12" fill="#0E9F6E"/><text x="120" y="63" text-anchor="middle" class="st">WhatsApp Business API</text><text x="120" y="79" text-anchor="middle" class="ss">bookings · orders · support · leads</text><text x="120" y="92" text-anchor="middle" class="ss">AI bot answers in Telugu/English</text></g>
+    <g><rect x="20" y="118" width="200" height="56" rx="12" fill="#0D9488"/><text x="120" y="140" text-anchor="middle" class="st">Website + Instagram + GBP</text><text x="120" y="156" text-anchor="middle" class="ss">forms, DMs, Google Business msgs</text></g>
+    <g><rect x="20" y="186" width="200" height="56" rx="12" fill="#0D9488"/><text x="120" y="208" text-anchor="middle" class="st">IoT &amp; CCTV</text><text x="120" y="224" text-anchor="middle" class="ss">soil moisture · tank level · cameras</text></g>
+    <g><rect x="20" y="254" width="200" height="56" rx="12" fill="#0D9488"/><text x="120" y="276" text-anchor="middle" class="st">Payments</text><text x="120" y="292" text-anchor="middle" class="ss">Razorpay links · UPI QR · OTA payouts</text></g>
+    <text x="350" y="28" font-size="11" font-weight="800" fill="#98A2B3" letter-spacing="2">LAYER 2 · ORCHESTRATE</text>
+    <g><rect x="350" y="70" width="220" height="90" rx="14" fill="#0B1E3B"/><text x="460" y="98" text-anchor="middle" class="st" font-size="13">n8n (self-hosted)</text><text x="460" y="116" text-anchor="middle" class="ss">every workflow lives here —</text><text x="460" y="129" text-anchor="middle" class="ss">routes messages, triggers invoices,</text><text x="460" y="142" text-anchor="middle" class="ss">escalates exceptions to humans</text></g>
+    <g><rect x="350" y="176" width="220" height="66" rx="14" fill="#1E3A5F"/><text x="460" y="200" text-anchor="middle" class="st">Airtable = single source of truth</text><text x="460" y="216" text-anchor="middle" class="ss">properties · bookings · tenants · crops</text><text x="460" y="229" text-anchor="middle" class="ss">tasks · vendors · assets registry</text></g>
+    <g><rect x="350" y="256" width="220" height="56" rx="14" fill="#1E3A5F"/><text x="460" y="278" text-anchor="middle" class="st">Claude / GPT / Gemini APIs</text><text x="460" y="294" text-anchor="middle" class="ss">drafting, triage, translation, summaries</text></g>
+    <text x="700" y="28" font-size="11" font-weight="800" fill="#98A2B3" letter-spacing="2">LAYER 3 · ACT</text>
+    <g><rect x="700" y="40" width="200" height="56" rx="12" fill="#7C3AED"/><text x="800" y="62" text-anchor="middle" class="st">Auto-booking &amp; calendar</text><text x="800" y="78" text-anchor="middle" class="ss">stay/event confirmations + smart-lock PIN</text></g>
+    <g><rect x="700" y="108" width="200" height="56" rx="12" fill="#7C3AED"/><text x="800" y="130" text-anchor="middle" class="st">Auto-invoicing &amp; collections</text><text x="800" y="146" text-anchor="middle" class="ss">Zoho Books · rent reminders · receipts</text></g>
+    <g><rect x="700" y="176" width="200" height="56" rx="12" fill="#7C3AED"/><text x="800" y="198" text-anchor="middle" class="st">Marketing autopilot</text><text x="800" y="214" text-anchor="middle" class="ss">scheduled Reels · email/WhatsApp drips</text></g>
+    <g><rect x="700" y="244" width="200" height="66" rx="12" fill="#B7791F"/><text x="800" y="268" text-anchor="middle" class="st">Owner's Phone (Command)</text><text x="800" y="284" text-anchor="middle" class="ss">daily 8am digest · approval taps</text><text x="800" y="297" text-anchor="middle" class="ss">exception alerts only — no noise</text></g>
+    <path class="sl" d="M220 73 C 290 73 290 100 347 105"/><path class="sl" d="M220 146 C 290 146 290 120 347 115"/><path class="sl" d="M220 214 C 290 214 300 205 347 205"/><path class="sl" d="M220 282 C 290 282 300 290 347 288"/>
+    <path class="sl" d="M570 100 C 640 90 640 70 697 68"/><path class="sl" d="M570 120 C 640 125 640 136 697 136"/><path class="sl" d="M570 205 C 640 205 640 204 697 204"/><path class="sl" d="M570 288 C 640 288 640 277 697 277"/>
+  </svg>
+  </div>
+
+  <h2>The 12 core automations</h2>
+  <div class="twrap pad"><table>
+    <tr><th>#</th><th>Automation</th><th>Trigger → Action</th><th>Tooling</th><th>Human hours saved/mo</th></tr>
+    <tr><td>1</td><td><b>Booking bot</b></td><td>WhatsApp "book farm stay" → AI checks Airtable calendar → payment link → auto-confirm + smart-lock PIN + directions</td><td>WA API + n8n + Razorpay</td><td class="num">60</td></tr>
+    <tr><td>2</td><td><b>Rent engine</b></td><td>1st of month → invoice → reminder D3, D7 → escalate D10 to GM → receipt on payment</td><td>Zoho Books + n8n</td><td class="num">15</td></tr>
+    <tr><td>3</td><td><b>Lead catcher</b></td><td>Any DM/form/missed call → CRM entry → AI qualification → hot leads to GM within 5 min</td><td>WA + Airtable CRM</td><td class="num">40</td></tr>
+    <tr><td>4</td><td><b>Farm telemetry</b></td><td>Soil sensor < threshold → alert agronomist + caretaker task; pump runtime logged</td><td>IoT + n8n</td><td class="num">20</td></tr>
+    <tr><td>5</td><td><b>Daily cash reconcile</b></td><td>POS + gateway totals vs bank credits → mismatch > ₹500 flags owner</td><td>Sheets API + n8n</td><td class="num">25</td></tr>
+    <tr><td>6</td><td><b>Review engine</b></td><td>Checkout +4h → review request → 5★ routed to Google · <4★ routed to GM privately</td><td>WA + GBP API</td><td class="num">10</td></tr>
+    <tr><td>7</td><td><b>Content pipeline</b></td><td>Weekly drone/phone footage → AI captions in Telugu+English → scheduled Reels/Shorts</td><td>Claude + scheduler</td><td class="num">30</td></tr>
+    <tr><td>8</td><td><b>Maintenance ticketing</b></td><td>Staff photo + voice note → AI creates ticket, assigns vendor, tracks closure photo</td><td>WA + Airtable</td><td class="num">20</td></tr>
+    <tr><td>9</td><td><b>Subscription box ops</b></td><td>Weekly cutoff → pick list to farm → route sheet to driver → delivery OTP + feedback</td><td>Airtable + WA</td><td class="num">35</td></tr>
+    <tr><td>10</td><td><b>Owner digest</b></td><td>8am IST daily: cash in, bookings, occupancy, alerts, task compliance — one WhatsApp card</td><td>n8n + Claude</td><td class="num">—</td></tr>
+    <tr><td>11</td><td><b>Voice AI receptionist</b></td><td>Missed/after-hours calls answered by Telugu voice bot → books or takes message</td><td>Voice AI + WA</td><td class="num">25</td></tr>
+    <tr><td>12</td><td><b>Compliance calendar</b></td><td>GST, TDS, license renewals, insurance premiums → auto-remind CA + owner, track filing proof</td><td>Airtable + n8n</td><td class="num">8</td></tr>
+  </table></div>
+  <div class="note green"><b>≈ 290 human-hours/month automated</b> — the equivalent of ~1.8 full-time office staff, for under ₹15K/mo in software. This is what makes "minimal owner involvement" real rather than a slogan.</div>
+</section>
+
+<!-- ================= MARKETING ================= -->
+<section class="page" id="p-mkt">
+  <div class="eyebrow">Growth Engine</div>
+  <h1>Brand &amp; Marketing — SAPTA</h1>
+  <p class="sub">One master brand, three consumer faces. Naming logic: <b>Sapta</b> (Sanskrit: seven) honours the seven family assets; it is short, ownable, works in Telugu and English, and scales to any future vertical.</p>
+
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card hover" style="border-top:4px solid var(--em)"><b style="font-size:15px">SAPTA Farms</b><p style="font-size:12px;color:var(--slate);margin-top:4px">Organic produce, orchard, subscription boxes, D2C & exports.</p><div style="margin-top:8px"><span class="tag t-em">Trust · Purity · Soil</span></div></div>
+    <div class="card hover" style="border-top:4px solid var(--blue)"><b style="font-size:15px">SAPTA Stays</b><p style="font-size:12px;color:var(--slate);margin-top:4px">Farm-stay, glamping, duplex homestay, Yendada service apartment.</p><div style="margin-top:8px"><span class="tag t-blue">Calm · Nature · Family</span></div></div>
+    <div class="card hover" style="border-top:4px solid var(--gold)"><b style="font-size:15px">SAPTA Square</b><p style="font-size:12px;color:var(--slate);margin-top:4px">The main-road commercial hub: retail, kitchen, services.</p><div style="margin-top:8px"><span class="tag t-gold">Convenience · Local pride</span></div></div>
+  </div>
+
+  <h2>Brand kit</h2>
+  <div class="grid g2">
+    <div class="card">
+      <table>
+        <tr><th>Element</th><th>Specification</th></tr>
+        <tr><td><b>Tagline</b></td><td>"Seven roots. One family." / Telugu: "ఏడు వేర్లు. ఒకే కుటుంబం."</td></tr>
+        <tr><td><b>Mission</b></td><td>Turn family land into living businesses that feed, host and employ our home region — managed with world-class systems from anywhere.</td></tr>
+        <tr><td><b>Vision</b></td><td>Andhra's most trusted rural business ecosystem — ₹100 Cr asset base, 100+ local jobs by 2036.</td></tr>
+        <tr><td><b>Logo direction</b></td><td>Seven-leaf sprig forming the letter S; works as favicon, gate signage, produce sticker.</td></tr>
+        <tr><td><b>Fonts</b></td><td>Headlines: Fraunces / Playfair (heritage). UI & body: Inter. Telugu: Noto Serif Telugu.</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="lbl" style="font-size:11px;font-weight:700;color:var(--mute);letter-spacing:1px;margin-bottom:10px">BRAND COLORS</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <div style="text-align:center"><div style="width:74px;height:54px;border-radius:10px;background:#0B1E3B"></div><span style="font-size:10px;color:var(--slate)">Deep Indigo<br>#0B1E3B</span></div>
+        <div style="text-align:center"><div style="width:74px;height:54px;border-radius:10px;background:#0E9F6E"></div><span style="font-size:10px;color:var(--slate)">Sapta Green<br>#0E9F6E</span></div>
+        <div style="text-align:center"><div style="width:74px;height:54px;border-radius:10px;background:#B7791F"></div><span style="font-size:10px;color:var(--slate)">Harvest Gold<br>#B7791F</span></div>
+        <div style="text-align:center"><div style="width:74px;height:54px;border-radius:10px;background:#F5F1E8;border:1px solid #E4E7EC"></div><span style="font-size:10px;color:var(--slate)">Paddy Cream<br>#F5F1E8</span></div>
+        <div style="text-align:center"><div style="width:74px;height:54px;border-radius:10px;background:#7C3AED"></div><span style="font-size:10px;color:var(--slate)">Digital Violet<br>#7C3AED</span></div>
+      </div>
+      <p style="font-size:11.5px;color:var(--slate);margin-top:12px">Rule: green for anything edible, blue-indigo for trust/property, gold for commerce, violet only for digital products. Never more than 3 on one surface.</p>
+    </div>
+  </div>
+
+  <h2>Channel plan — 90% organic, hyperlocal</h2>
+  <div class="twrap pad"><table>
+    <tr><th>Channel</th><th>Job to be done</th><th>Cadence</th><th>KPI</th><th>₹/mo</th></tr>
+    <tr><td><b>Google Business Profile ×3</b></td><td>Capture "farm stay near vizag", "function hall chodavaram" searches — the single highest-ROI asset</td><td>weekly posts, all reviews answered <24h</td><td>calls + direction taps</td><td class="num">0</td></tr>
+    <tr><td><b>Instagram Reels</b></td><td>Drone shots, harvest days, guest moments → aspiration for Vizag families</td><td>4–5 Reels/wk</td><td>saves, DMs, follows</td><td class="num">5K (freelancer)</td></tr>
+    <tr><td><b>YouTube</b></td><td>"Building our family farm" build-in-public series in Telugu → deep trust + national audience + AdSense</td><td>1 long video/wk</td><td>watch time, subs</td><td class="num">8K</td></tr>
+    <tr><td><b>WhatsApp broadcast</b></td><td>Weekly box menu, weekend availability, event dates to opted-in list</td><td>2/wk max</td><td>repeat orders</td><td class="num">2K</td></tr>
+    <tr><td><b>Website + SEO</b></td><td>saptafarms.in — booking engine, story, blog ("best weekend getaways near Visakhapatnam")</td><td>2 articles/mo</td><td>organic bookings</td><td class="num">3K</td></tr>
+    <tr><td><b>Facebook groups</b></td><td>Vizag community & NRI groups — events, boxes, plots-corridor updates</td><td>organic</td><td>leads</td><td class="num">0</td></tr>
+    <tr><td><b>LinkedIn</b></td><td>Corporate offsites & CSR school-trip pipeline; founder story</td><td>1/wk</td><td>B2B enquiries</td><td class="num">0</td></tr>
+    <tr><td><b>Meta ads (surgical)</b></td><td>Only: event-season pushes + 15km-radius farm-stay retargeting</td><td>seasonal</td><td>ROAS ≥ 4</td><td class="num">10–15K seasonal</td></tr>
+  </table></div>
+  <div class="note blue"><b>Virtual tours:</b> a one-time ₹25–40K investment in a 360° tour + drone film of the farm and stays lifts OTA conversion 2–3× and becomes the sales asset for weddings, corporate offsites and school visits. Shoot once, use for 2 years.</div>
+</section>
+
+<!-- ================= LEGAL ================= -->
+<section class="page" id="p-legal">
+  <div class="eyebrow">Structure &amp; Protection</div>
+  <h1>Legal &amp; Tax Architecture</h1>
+  <p class="sub">Goal: limit liability, keep agricultural tax exemptions clean, make the empire inheritable without disputes, and solve the 6–8 co-owner problem permanently. <b>This is a design to discuss with your CA and property lawyer — not legal advice.</b></p>
+
+  <div class="card" style="margin-top:18px;padding:12px">
+  <svg viewBox="0 0 920 400" style="width:100%;height:auto">
+    <style>.lt{font:700 11.5px sans-serif;fill:#fff}.ls{font:500 9px sans-serif;fill:rgba(255,255,255,.85)}.lt2{font:700 11px sans-serif;fill:#0B1E3B}.ls2{font:500 9px sans-serif;fill:#64748B}.lln{stroke:#CBD5E1;stroke-width:1.6;fill:none}</style>
+    <g filter="url(#ds2)"><rect x="330" y="20" width="260" height="64" rx="14" fill="#0B1E3B"/><text x="460" y="46" text-anchor="middle" class="lt">SAPTA VENTURES LLP (Holding)</text><text x="460" y="62" text-anchor="middle" class="ls">family partners · owns brands &amp; IP · receives</text><text x="460" y="74" text-anchor="middle" class="ls">rents &amp; dividends · low compliance cost</text></g>
+    <path class="lln" d="M460 84 V 112 M150 112 H 770 M150 112 V 140 M356 112 V 140 M564 112 V 140 M770 112 V 140"/>
+    <g filter="url(#ds2)"><rect x="55" y="140" width="190" height="74" rx="12" fill="#0E9F6E"/><text x="150" y="163" text-anchor="middle" class="lt">SAPTA Farms</text><text x="150" y="178" text-anchor="middle" class="ls">(individual/HUF ownership —</text><text x="150" y="190" text-anchor="middle" class="ls">agri land stays personal; agri</text><text x="150" y="202" text-anchor="middle" class="ls">income tax-exempt u/s 10(1))</text></g>
+    <g filter="url(#ds2)"><rect x="261" y="140" width="190" height="74" rx="12" fill="#1D4ED8"/><text x="356" y="163" text-anchor="middle" class="lt">SAPTA Hospitality Pvt Ltd</text><text x="356" y="178" text-anchor="middle" class="ls">stays · events · kitchen · retail</text><text x="356" y="190" text-anchor="middle" class="ls">liability firewall for guest risk</text><text x="356" y="202" text-anchor="middle" class="ls">GST + FSSAI + tourism regn.</text></g>
+    <g filter="url(#ds2)"><rect x="469" y="140" width="190" height="74" rx="12" fill="#7C3AED"/><text x="564" y="163" text-anchor="middle" class="lt">SAPTA Agro Products</text><text x="564" y="178" text-anchor="middle" class="ls">processing · D2C · exports</text><text x="564" y="190" text-anchor="middle" class="ls">(LLP initially → Pvt Ltd when</text><text x="564" y="202" text-anchor="middle" class="ls">raising capital / IEC for export)</text></g>
+    <g filter="url(#ds2)"><rect x="675" y="140" width="190" height="74" rx="12" fill="#B7791F"/><text x="770" y="163" text-anchor="middle" class="lt">SAPTA Square JDA</text><text x="770" y="178" text-anchor="middle" class="ls">registered Joint Development</text><text x="770" y="190" text-anchor="middle" class="ls">Agreement among 6–8 co-owners</text><text x="770" y="202" text-anchor="middle" class="ls">revenue share by registered %</text></g>
+    <g><rect x="55" y="250" width="810" height="54" rx="12" fill="#F0F2F7" stroke="#E4E7EC"/><text x="460" y="272" text-anchor="middle" class="lt2">ASSET LAYER — land &amp; buildings stay with individuals/HUF; operating entities only LEASE them</text><text x="460" y="288" text-anchor="middle" class="ls2">registered leases at market rent = clean income trail, creditor protection (a lawsuit against the restaurant can't touch the land), and easy succession</text></g>
+    <path class="lln" d="M150 214 V 250 M356 214 V 250 M564 214 V 250 M770 214 V 250"/>
+    <g><rect x="180" y="330" width="560" height="52" rx="12" fill="#FEF3C7" stroke="#FDE68A"/><text x="460" y="352" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">SUCCESSION: registered Wills for every owner + LLP agreement with defined heirship %</text><text x="460" y="368" text-anchor="middle" font-size="10" fill="#92400E">+ Family Constitution (who decides what, how a member exits, how valuations are done) — signed before big money flows</text></g>
+  </svg>
+  </div>
+
+  <h2>Tax design principles</h2>
+  <div class="grid g2">
+    <div class="card"><b>Keep clean</b><ul class="clean" style="margin-top:8px">
+      <li>Pure agricultural income (crop sales) — exempt u/s 10(1); document mandi receipts and buyer invoices to prove source.</li>
+      <li>Farm-stay, events, processing, retail = <b>business income</b> — never mix into the agri books; separate bank accounts per entity.</li>
+      <li>Rent to family entities at registered market rates — creates deductible expense in opcos and passive income for landowners.</li>
+      <li>Depreciation on cottages, poly-house, solar, kitchen equipment shelters early profits in the Pvt Ltd.</li>
+    </ul></div>
+    <div class="card"><b>Sequence of paperwork (first 90 days)</b><ol class="steps" style="margin-top:8px">
+      <li><b>Title audit</b> of all 7 assets: EC (encumbrance certificate), adangal/1B for agri land, tax receipts, survey-number verification.</li>
+      <li><b>Family MOU → registered Family Settlement</b> for the 1000-gaj co-owned property (shares, decision rules, revenue split, exit price formula).</li>
+      <li>Incorporate <b>LLP holding</b>; open bank accounts; register "SAPTA" trademarks (classes 29/30/31, 43, 36/37).</li>
+      <li>Registered <b>lease deeds</b> asset-owners → operating entities.</li>
+      <li>Licenses as businesses launch: GST, FSSAI, trade license, tourism registration, fire NOC for event lawn, pollution NOC if processing.</li>
+      <li>Registered <b>Wills</b> + nomination updates for every family owner.</li>
+    </ol></div>
+  </div>
+</section>
+
+<!-- ================= RISK ================= -->
+<section class="page" id="p-risk">
+  <div class="eyebrow">Defense System</div>
+  <h1>Risk Command — What Can Kill This, and the Countermeasure</h1>
+  <p class="sub">Coastal Andhra reality check: cyclones happen, tenants overstay, relatives disagree, crops fail. Each risk below is scored (probability × impact, 1–25) with a designed mitigation, not a hope.</p>
+  <div id="riskmatrix" class="card" style="margin-top:18px"></div>
+  <h2>Risk register</h2>
+  <div class="twrap pad"><table id="risktable"></table></div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card hover"><div class="icobox i-red" style="margin-bottom:8px">🌀</div><b>Insurance stack</b><p style="font-size:12px;color:var(--slate);margin-top:4px">PMFBY crop insurance · fire+cyclone policy on all structures · public liability for stays/events (non-negotiable before first guest) · burglary for store & warehouse · term life on GM-dependency? No — on family key-persons.</p></div>
+    <div class="card hover"><div class="icobox i-gold" style="margin-bottom:8px">🏦</div><b>Emergency fund</b><p style="font-size:12px;color:var(--slate);margin-top:4px">6 months of full opex (≈ ₹18–20L at Model C) in liquid funds before any expansion. Replenishment beats expansion in priority, always.</p></div>
+    <div class="card hover"><div class="icobox i-blue" style="margin-bottom:8px">⚖️</div><b>Diversification rules</b><p style="font-size:12px;color:var(--slate);margin-top:4px">No single business > 35% of revenue · no tenant > 20% of rent roll · two crops minimum per season · debt service < 40% of steady cash flow.</p></div>
+  </div>
+</section>
+
+<!-- ================= DASHBOARDS ================= -->
+<section class="page" id="p-dash">
+  <div class="eyebrow">Monitoring</div>
+  <h1>Live Dashboards — What You See From Abroad, Every Morning</h1>
+  <p class="sub">These are the 10 screens of the real operating dashboard (to be built on Airtable/Looker Studio fed by the automation grid). Numbers below are illustrative Model-C steady-state values so you can see what "good" looks like.</p>
+
+  <div class="grid g4" style="margin-top:18px">
+    <div class="card kpi"><div class="lbl">Cash In · This Month</div><div class="val" style="color:var(--em)">₹16.4 L</div><div class="chg up">▲ 12% vs last month</div></div>
+    <div class="card kpi"><div class="lbl">Occupancy · Stays</div><div class="val">78%</div><div class="chg up">weekends 96%</div></div>
+    <div class="card kpi"><div class="lbl">Subscription Boxes</div><div class="val">412</div><div class="chg up">churn 2.1%</div></div>
+    <div class="card kpi"><div class="lbl">Open Maintenance</div><div class="val" style="color:var(--gold)">7</div><div class="chg dn">2 overdue > 48h</div></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><div class="lbl" style="font-size:11px;font-weight:700;color:var(--mute);letter-spacing:1px">CASH FLOW BY ENGINE (₹L/MO)</div><div class="chartbox"><canvas id="ch-engine"></canvas></div></div>
+    <div class="card"><div class="lbl" style="font-size:11px;font-weight:700;color:var(--mute);letter-spacing:1px">ROI BY BUSINESS (10-YR IRR %)</div><div class="chartbox"><canvas id="ch-irr"></canvas></div></div>
+    <div class="card"><div class="lbl" style="font-size:11px;font-weight:700;color:var(--mute);letter-spacing:1px">BOOKING FUNNEL — LAST 30 DAYS</div><div class="chartbox"><canvas id="ch-funnel"></canvas></div></div>
+    <div class="card"><div class="lbl" style="font-size:11px;font-weight:700;color:var(--mute);letter-spacing:1px">CONSTRUCTION TRACKER — SAPTA SQUARE</div><div style="margin-top:12px" id="gantt"></div></div>
+  </div>
+
+  <h2>The 10-dashboard specification</h2>
+  <div class="twrap pad"><table>
+    <tr><th>Dashboard</th><th>Core widgets</th><th>Refresh</th><th>Who watches</th></tr>
+    <tr><td><b>1 · Executive</b></td><td>cash in/out, net position, alerts, phase-gate status</td><td>daily 8am</td><td>Family board</td></tr>
+    <tr><td><b>2 · Cash Flow</b></td><td>engine-wise inflows, expense burn, runway, receivables aging</td><td>daily</td><td>Board + CA</td></tr>
+    <tr><td><b>3 · Asset</b></td><td>valuation tracker, lease expiries, insurance/renewal calendar, title-doc vault</td><td>monthly</td><td>Board</td></tr>
+    <tr><td><b>4 · Property Ops</b></td><td>inspection photo logs, caretaker task compliance %, CCTV health</td><td>daily</td><td>GM</td></tr>
+    <tr><td><b>5 · Revenue</b></td><td>sales by SKU/channel, ADR & RevPAR for stays, mandi vs D2C price capture</td><td>daily</td><td>GM + leads</td></tr>
+    <tr><td><b>6 · ROI</b></td><td>per-business IRR vs plan, payback progress bars</td><td>monthly</td><td>Board</td></tr>
+    <tr><td><b>7 · Construction</b></td><td>milestone gantt, budget vs actual, site photos, bill approvals</td><td>weekly</td><td>Board + PM</td></tr>
+    <tr><td><b>8 · Marketing</b></td><td>follower growth, reach, CAC, ROAS, GBP calls, review score</td><td>weekly</td><td>Digital cell</td></tr>
+    <tr><td><b>9 · Bookings</b></td><td>occupancy heat-calendar, funnel, cancellations, event pipeline</td><td>live</td><td>Hospitality lead</td></tr>
+    <tr><td><b>10 · Maintenance</b></td><td>open tickets, SLA breaches, vendor scorecards, preventive schedule</td><td>live</td><td>GM</td></tr>
+  </table></div>
+  <p style="margin-top:26px;font-size:12px;color:var(--mute);text-align:center">SAPTA Family Business OS · planning estimates in 2026 ₹ · validate all figures, subsidy rates and legal steps with licensed local professionals before deploying capital.</p>
+</section>
+</div></div>
+<script>
+/* ============ NAV ============ */
+const nav=document.getElementById('nav');
+nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
+ nav.querySelectorAll('a').forEach(x=>x.classList.remove('on'));a.classList.add('on');
+ document.querySelectorAll('section.page').forEach(s=>s.classList.remove('on'));
+ document.getElementById('p-'+a.dataset.p).classList.add('on');
+ document.getElementById('crumb').textContent=a.textContent.trim();
+ window.scrollTo({top:0});renderCharts();});
+
+/* ============ MODELS ============ */
+const MODELS=[
+{k:'A',name:'Model A · Switch-On',inv:'₹12 L',rev:'₹1.0–1.3 L/mo',profit:'₹0.8–1.0 L/mo',roi:'80–100%/yr on cash deployed',payback:'12–14 months',risk:'Very Low',diff:2,scale:3,auto:9,
+ what:'Zero-construction activation: rent the flat & duplex furnished, lease 7 farm acres to a tenant farmer, hoardings + weekly-market stalls on the commercial frontage, fence & camera everything, register the brand and the family MOU.',
+ uses:['Yendada flat furnishing + listing — ₹2.5L','Duplex refresh + lease — ₹2L','Fencing, gates, CCTV across farm & plots — ₹4L','Hoarding structures + brand signage — ₹1.5L','Legal (title audit, MOU, LLP, trademark) — ₹2L'],
+ best:'Families who want proof-of-concept and cleanup before real capital. Everything here survives every later model.'},
+{k:'B',name:'Model B · Foundation',inv:'₹55 L',rev:'₹3.5–4.5 L/mo by month 12',profit:'₹2.2–3.0 L/mo',roi:'~55%/yr at steady state',payback:'~24 months',risk:'Low–Moderate',diff:3,scale:6,auto:8,
+ what:'Everything in A + plant the 4-acre mango/dragon-fruit orchard with drip (MIDH subsidy), 2 farm-stay cottages + glamping tents, event lawn v1, farm café weekends, launch subscription boxes from intercrop vegetables, duplex converted to premium pilgrim homestay.',
+ uses:['Orchard + drip + solar pump (post-subsidy) — ₹9L','2 cottages + 3 glamping tents + toilets — ₹22L','Event lawn, landscaping, parking — ₹8L','Farm café + weekend kitchen — ₹6L','Duplex homestay conversion — ₹5L','Automation stack + website + content — ₹5L'],
+ best:'The recommended starting point. Cash flow + brand + learning, while orchard value compounds underneath.'},
+{k:'C',name:'Model C · Ecosystem',inv:'₹1.6 Cr (≈45% debt)',rev:'₹14–18 L/mo by month 30',profit:'₹7–9 L/mo',roi:'IRR ≈ 24–28% (10-yr)',payback:'~4 years',risk:'Moderate',diff:4,scale:8,auto:8,
+ what:'Everything in B + SAPTA Square ground floor (retail arcade + anchor + cloud kitchen), poly-house vegetables, processing unit (PMFME), Sabbavaram truck yard + first warehouse bay, 2 more cottages, D2C scaled to 400+ boxes.',
+ uses:['SAPTA Square ground floor 6,000 sqft (JDA share) — ₹75L','Poly-house 2,000 m² (post 50% subsidy) — ₹20L','Processing unit (post PMFME) — ₹10L','Warehouse bay + yard, Sabbavaram — ₹35L','2 cottages + resort landscaping — ₹15L','Working capital + contingency — ₹5L'],
+ best:'The full flywheel. Every engine live, brand dominant in the mandal, all subsidy channels harvested.'},
+{k:'D',name:'Model D · Scale',inv:'₹3.5 Cr (50–55% debt)',rev:'₹32–40 L/mo by year 4–5',profit:'₹15–20 L/mo',roi:'IRR ≈ 26–30%',payback:'~5 years',risk:'Moderate–High',diff:4,scale:9,auto:8,
+ what:'SAPTA Square upper floors (function hall + PG/lodge), 10-cottage nature resort with pool, full 20,000 sqft warehouse + cold chain, urban plot developed into G+3 rental block, franchise the subscription-box model to 2 more districts.',
+ uses:['Square floors 1–2: function hall + 20-room lodge — ₹1.3Cr','Resort expansion to 10 keys + pool — ₹80L','Full warehouse + cold room (AIF loan) — ₹70L','Urban plot G+3 build — ₹55L','Brand, team, tech upgrades — ₹15L'],
+ best:'Only after Model C hits gate G4. This is where monthly profit crosses ₹15L and the portfolio value crosses ₹25 Cr.'},
+{k:'E',name:'Model E · Institutional',inv:'₹8 Cr+ (structured)',rev:'₹70 L–1 Cr+/mo',profit:'₹30–45 L/mo',roi:'IRR 25%+ with exit optionality',payback:'6–7 years',risk:'High (managed)',diff:5,scale:10,auto:9,
+ what:'Regional platform: 30-key wellness resort & retreat center, food-processing exports (GI Banginapalli pulp), 3PL logistics park at Sabbavaram, SAPTA-branded managed farm-stays across 10 partner farms (asset-light), possible REIT-style structuring or strategic sale of verticals.',
+ uses:['Wellness resort & retreat center — ₹3.5Cr','Processing & export line + certifications — ₹1.2Cr','Logistics park phase 2 — ₹1.5Cr','Managed-farmstay platform + tech — ₹60L','Land acquisitions along corridor — ₹1.2Cr+'],
+ best:'Year 6–10 ambition. At this stage you are a business family, not a family with businesses — professional CEO, audited group financials, bankable at institutional rates.'}];
+const mt=document.getElementById('modeltabs'),mb=document.getElementById('modelbody');
+MODELS.forEach((m,i)=>{const b=document.createElement('button');b.textContent='Model '+m.k;if(i===1)b.className='on';b.onclick=()=>{mt.querySelectorAll('button').forEach(x=>x.className='');b.className='on';drawModel(m)};mt.appendChild(b);});
+function bar10(v,c){return `<div class="score"><div class="bar ${c||''}" style="width:90px"><i style="width:${v*10}%"></i></div>${v}/10</div>`}
+function drawModel(m){mb.innerHTML=`<div class="card" style="border-top:4px solid var(--em)">
+ <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline"><h2 style="margin:0">${m.name}</h2><span class="pill gold">${m.inv}</span><span class="pill">${m.profit} profit</span></div>
+ <p style="color:var(--slate);font-size:13px;margin:10px 0 14px">${m.what}</p>
+ <div class="grid g4" style="margin-bottom:14px">
+  <div><div class="lbl" style="font-size:10px;color:var(--mute);font-weight:700;letter-spacing:1px">REVENUE</div><b>${m.rev}</b></div>
+  <div><div class="lbl" style="font-size:10px;color:var(--mute);font-weight:700;letter-spacing:1px">ROI</div><b>${m.roi}</b></div>
+  <div><div class="lbl" style="font-size:10px;color:var(--mute);font-weight:700;letter-spacing:1px">PAYBACK</div><b>${m.payback}</b></div>
+  <div><div class="lbl" style="font-size:10px;color:var(--mute);font-weight:700;letter-spacing:1px">RISK</div><b>${m.risk}</b></div></div>
+ <div class="grid g3" style="margin-bottom:14px">
+  <div><div class="lbl" style="font-size:10px;color:var(--mute);font-weight:700">DIFFICULTY</div>${bar10(m.diff*2,'b-red')}</div>
+  <div><div class="lbl" style="font-size:10px;color:var(--mute);font-weight:700">SCALABILITY</div>${bar10(m.scale,'b-blue')}</div>
+  <div><div class="lbl" style="font-size:10px;color:var(--mute);font-weight:700">AUTOMATION</div>${bar10(m.auto)}</div></div>
+ <b style="font-size:12.5px">Use of funds</b><ul class="clean" style="margin-top:6px">${m.uses.map(u=>`<li>${u}</li>`).join('')}</ul>
+ <div class="note blue" style="margin-bottom:0"><b>Best for:</b> ${m.best}</div></div>`}
+drawModel(MODELS[1]);
+document.getElementById('modelcompare').innerHTML=`<tr><th>Metric</th>${MODELS.map(m=>`<th>Model ${m.k}</th>`).join('')}</tr>
+ <tr><td><b>Investment</b></td>${MODELS.map(m=>`<td class="num">${m.inv}</td>`).join('')}</tr>
+ <tr><td><b>Monthly revenue</b></td>${MODELS.map(m=>`<td class="num">${m.rev}</td>`).join('')}</tr>
+ <tr><td><b>Monthly profit</b></td>${MODELS.map(m=>`<td class="num">${m.profit}</td>`).join('')}</tr>
+ <tr><td><b>ROI / IRR</b></td>${MODELS.map(m=>`<td class="num">${m.roi}</td>`).join('')}</tr>
+ <tr><td><b>Payback</b></td>${MODELS.map(m=>`<td class="num">${m.payback}</td>`).join('')}</tr>
+ <tr><td><b>Risk</b></td>${MODELS.map(m=>`<td>${m.risk}</td>`).join('')}</tr>
+ <tr><td><b>Difficulty</b></td>${MODELS.map(m=>`<td>${bar10(m.diff*2,'b-red')}</td>`).join('')}</tr>
+ <tr><td><b>Scalability</b></td>${MODELS.map(m=>`<td>${bar10(m.scale,'b-blue')}</td>`).join('')}</tr>
+ <tr><td><b>Automation score</b></td>${MODELS.map(m=>`<td>${bar10(m.auto)}</td>`).join('')}</tr>`;
+
+/* ============ IDEAS (name, capex ₹L, profit ₹K/mo, auto, diff(1-5), risk, star, note) ============ */
+const IDEAS={
+'10-Acre Farm · Chodavaram–Vaddadi':[
+['Mango orchard (Banginapalli) + intercrop',12,55,7,3,'M',1,'Income from yr 4; intercrop veg pays from yr 1; MIDH drip subsidy'],
+['Dragon fruit (1 ac trellis)',8,45,7,3,'M',1,'Fruits in 14–18 mo; premium urban demand; 20+ yr life'],
+['Poly-house vegetables (2,000 m²)',20,90,6,4,'M',1,'50% APMIP subsidy; exotic veg to own kitchen & boxes'],
+['Farm-stay cottages (4 keys)',35,140,7,3,'M',1,'ADR ₹4–6K; weekend Vizag families; smart-lock self check-in'],
+['Glamping / luxury tents',8,45,7,2,'M',1,'Fast to deploy; test demand before cottages'],
+['Wedding & event lawn',18,150,6,3,'M',1,'6–10 events/mo in season @ ₹40–80K'],
+['Weekend camping ground',3,25,7,2,'L',0,'Bonfire + tents; school & college groups'],
+['Organic open-field vegetables',5,35,5,3,'M',1,'Feeds subscription boxes & kitchen'],
+['Hydroponics unit',15,50,6,4,'M',0,'Lettuce/basil for Vizag hotels'],
+['Food forest / permaculture',6,15,6,2,'L',0,'Long-term soil asset + agritourism story'],
+['Moringa plantation (1 ac)',2,18,7,2,'L',0,'Powder & pods; export-grade demand'],
+['Banana + papaya block',3,25,6,2,'M',0,'Quick 12-mo cash crops'],
+['Cashew border plantation',2,10,8,1,'L',0,'Low-touch perimeter income'],
+['Teak / red sanders boundary',3,0,9,1,'L',1,'20-yr timber endowment; ₹1Cr+ terminal value'],
+['Commercial nursery',8,60,5,3,'M',1,'Sells to own landscaping + retail at Square'],
+['Desi cow dairy (10 cows)',12,40,4,4,'M',0,'NABARD subsidy; A2 milk premium; labour-heavy'],
+['Goat farming (50+)',8,35,4,3,'M',0,'Low water need; festival demand spikes'],
+['Country chicken (free range)',4,30,5,3,'M',0,'Eggs+meat to kitchen & boxes'],
+['Fish pond (0.5 ac)',6,25,6,3,'M',0,'Also a resort feature (angling)'],
+['Beekeeping (50 boxes)',3,20,6,2,'M',0,'Honey SKU for D2C; pollination boost'],
+['Vermicompost & compost sales',3,25,6,2,'L',1,'Waste→input loop; sells at agri store'],
+['Solar mini-farm (lease model)',10,15,10,2,'L',0,'Lease 1 ac to developer or PM-KUSUM'],
+['Agritourism day picnics',4,40,6,2,'L',1,'₹500–800/head with lunch; schools on weekdays'],
+['School / college farm tours',2,30,6,2,'L',1,'Curriculum-linked agri education'],
+['Yoga & meditation retreat',10,50,5,3,'M',0,'Corporate wellness weekends'],
+['Children summer camps',3,35,5,3,'M',0,'April–June utilization spike'],
+['Corporate offsite ground',5,45,6,2,'M',1,'Vizag IT companies; midweek occupancy'],
+['Film / pre-wedding shoot location',2,25,8,1,'L',1,'Listed on location marketplaces'],
+['Drone & agri-tech training field',3,20,6,3,'L',0,'Tie-up with drone academies'],
+['Cold storage micro-unit',25,45,7,4,'M',0,'AIF loan; stops distress selling; rents to neighbours']],
+'1000-Gaj Commercial · Village Main Road':[
+['Retail arcade (8–12 shops)',75,120,8,4,'M',1,'Bus-stop frontage; groceries, mobile, medical anchor'],
+['Supermarket anchor lease',15,45,9,3,'L',1,'Single reliable tenant; % rent upside'],
+['SAPTA farm produce store',8,50,6,3,'M',1,'Sells own farm output at retail margin'],
+['Agri-input & seed store',10,45,6,3,'M',1,'Every farmer at the bus stop is a customer'],
+['Cloud kitchen + tiffin center',12,80,6,3,'M',1,'Farm-to-plate cost edge; delivery + counter'],
+['Restaurant / family mess',20,90,4,4,'M',0,'Higher touch; franchise instead if possible'],
+['Function hall (floor 1)',60,180,7,3,'M',1,'Weddings/receptions; only hall in catchment'],
+['Bank / ATM lease',5,25,10,1,'L',1,'Long lock-in, zero effort, footfall magnet'],
+['Pharmacy + clinic lease',8,35,9,2,'L',1,'Doctor visits 3×/wk; steady anchor'],
+['Diagnostics collection center',3,15,9,1,'L',0,'Franchise counter (Vijaya, Lucid)'],
+['Coaching institute floor',15,50,8,2,'L',0,'EAMCET/SSC coaching; morning-evening use'],
+['PG / lodge floors above',45,90,7,3,'M',0,'Travelling salesmen, teachers, staff'],
+['Two-wheeler showroom lease',10,40,9,2,'L',0,'Brands seek main-road frontage'],
+['Hardware & building materials',12,45,6,3,'M',0,'Construction corridor demand'],
+['Courier / e-comm franchise',3,15,8,2,'L',0,'DTDC/Delhivery counter'],
+['RO water plant + cans',6,25,7,2,'L',0,'Village-wide subscription delivery'],
+['Gym / fitness center',12,35,7,2,'M',0,'First-mover in the village'],
+['EV charging + café corner',8,20,9,2,'M',0,'Future-proof the frontage'],
+['Weekly market (santa) stalls',1,20,8,1,'L',1,'Immediate income, zero build'],
+['Ad hoardings & wall wraps',1,25,10,1,'L',1,'2–3 structures; bus-stop eyeballs'],
+['Mobile tower rooftop lease',0,12,10,1,'L',0,'₹10–15K/mo, 10-yr agreements'],
+['Bus-stop kiosk (tea/snacks) lease',2,12,8,1,'L',0,'Lease out, never operate'],
+['Mini co-working / netcafé',6,18,7,2,'M',0,'Students, govt-form services'],
+['Wine shop lease (if licensed)',5,60,8,2,'M',0,'High rent but reputational call for family'],
+['Fuel station JV (if setbacks allow)',150,250,7,5,'H',0,'OMC tie-up; long approval cycle'],
+['Self-storage lockers (rear)',10,25,9,2,'L',0,'First in region; shop inventory overflow'],
+['Godown / stock rooms (rear)',8,20,9,1,'L',1,'Rents to own store + traders']],
+'Duplex 4BR · Vepagunta–Simhachalam':[
+['Whole-house family lease',1,28,10,1,'L',0,'Simplest switch-on'],
+['Premium pilgrim homestay',5,55,7,2,'M',1,'Simhachalam devotees; festival surge pricing'],
+['Airbnb entire-home listing',4,45,8,2,'M',1,'Weekend + function-guest demand'],
+['Per-room co-living (working men)',3,40,7,2,'M',0,'4 rooms × ₹9–11K'],
+['Corporate guest house contract',3,45,8,1,'L',1,'Annual contract with plant/bank'],
+['Working-women hostel',4,42,6,3,'M',0,'High demand, needs warden'],
+['Senior citizen assisted stay',8,60,4,4,'M',0,'Premium niche; care staffing critical'],
+['Wedding-season guest overflow',2,25,7,1,'L',0,'Tie-up with function halls nearby'],
+['Doctor clinic rental (ground)',2,18,9,1,'L',0,'Morning/evening OP hours'],
+['Tuition / coaching center',2,20,8,1,'L',0,'Ground floor evenings'],
+['Creche / daycare lease',3,22,8,2,'M',0,'Lease to operator, do not run'],
+['Tiffin kitchen (rent to cook)',1,15,8,1,'L',0,'Feeds pilgrim + office demand'],
+['Salon / parlour lease',2,15,9,1,'L',0,'Ground room + water point'],
+['Physiotherapy center lease',2,15,9,1,'L',0,'Aging suburb demand'],
+['Online-teacher studio rooms',3,20,8,2,'L',0,'Soundproofed rooms by the hour'],
+['Boutique office (CA/architect)',2,22,9,1,'L',0,'Professional long lease'],
+['Yoga studio mornings + stay',3,25,6,2,'L',0,'Hybrid use with homestay'],
+['Film / serial shoot house',2,20,8,1,'L',0,'Telugu serial location lists'],
+['Staff quarters for SAPTA ops',1,0,9,1,'L',0,'Saves rent cost elsewhere'],
+['Beauty-training institute lease',2,18,8,1,'L',0,'Weekday daytime use'],
+['Packers & movers office+store',2,16,9,1,'L',0,'Ground + yard'],
+['Homestay + temple-tour package',5,50,6,2,'M',1,'Car+guide+meals bundle; higher ADR'],
+['Medical attendant stay (hospitals)',3,35,7,2,'L',0,'Long-stay patient families'],
+['Redevelop to G+2 rooms (later)',60,120,7,4,'M',0,'Year-5 option if corridor booms'],
+['Sell & redeploy into Square',0,0,10,1,'L',0,'Strategic option, keep on table']],
+'Flat · Yendada':[
+['Furnished corporate rental',2,30,9,1,'L',1,'IT corridor; broker + HR tie-ups'],
+['Airbnb service apartment',3,45,8,2,'M',1,'Beach+Rushikonda demand; 65%+ occupancy'],
+['Monthly executive stay',2,35,9,1,'L',1,'28-day stays = less churn than nightly'],
+['Corporate lease to startup',1,28,10,1,'L',0,'Annual contract, zero vacancy'],
+['Medical-stay apartment',2,32,8,1,'L',0,'Care-hospital corridor families'],
+['Digital-nomad long stays',3,35,8,1,'L',0,'“Work from beach” positioning'],
+['Film/OTT crew stay',2,30,8,1,'L',0,'Production houses book weeks'],
+['Student sharing (GITAM)',2,26,7,2,'M',0,'Robust but higher wear'],
+['Staycation weekend packages',3,38,7,2,'M',0,'Bundle with farm-stay cross-sell'],
+['Visiting-parents subscription',2,30,8,1,'L',0,'NRI children book monthly blocks'],
+['Interior-design staging showcase',2,15,9,1,'L',0,'Designer pays to display + you get reno'],
+['Shoot location (interiors)',1,12,9,1,'L',0,'Listed on location apps'],
+['Co-host neighbours’ flats',1,40,7,2,'L',1,'Management fees 15–20% — asset-light Stays brand'],
+['Rental arbitrage 2–3 more flats',5,45,6,3,'M',0,'Lease→furnish→sublet; scale carefully'],
+['Serviced-apartment tie-up with tech park HR',2,35,8,1,'L',1,'Recurring corporate pipeline'],
+['Wellness stay packages',3,32,7,2,'L',0,'Yoga instructor on call'],
+['Sell at corridor peak & redeploy',0,0,10,1,'L',0,'Yendada appreciates fast — track exit window'],
+['Long-lease to hospital for doctors',1,28,10,1,'L',0,'Zero-vacancy institutional lease'],
+['Furnished + EV rental combo',4,38,7,2,'M',0,'Scooter included = premium ADR'],
+['Holiday-home fractional pilot',2,25,8,2,'M',0,'Test NRI co-ownership product'],
+['Airbnb Experiences hub',1,15,7,2,'L',0,'City tours sold to own guests'],
+['Photography workshop venue',1,10,8,1,'L',0,'Weekend micro-events'],
+['Insurance/realty branch office lease',1,25,10,1,'L',0,'Commercial-ish use if society permits'],
+['Guest house for own buyers/partners',1,0,9,1,'L',0,'Saves hotel costs during build phase'],
+['Premium PG (2 sharing)',2,28,7,2,'M',0,'IT workers; furnish once']],
+'30 Cents · Sabbavaram':[
+['Truck & trailer parking yard',6,35,9,1,'L',1,'Industrial corridor; monthly passes; guard+cameras'],
+['PEB warehouse (8–10K sqft)',65,150,9,3,'M',1,'₹18–22/sqft to 3PL/e-comm; AIF-financed'],
+['E-comm last-mile hub lease',8,40,9,2,'L',1,'Delhivery/Ekart/Amazon DSP demand'],
+['Cold room (500 MT)',45,90,8,3,'M',1,'Farm produce + fish + pharma overflow'],
+['Self-storage units',20,45,9,2,'L',0,'First-mover; households + SMEs'],
+['Container yard / depot',10,30,9,2,'M',0,'Port-adjacent overflow'],
+['Equipment & scaffolding rental yard',15,45,6,3,'M',0,'Construction corridor demand'],
+['Building-material depot',12,40,7,2,'M',1,'Cement/steel stockist rents space'],
+['Driver rest stop + dhaba lease',8,25,8,2,'M',0,'Lease to operator'],
+['Weighbridge',18,35,9,2,'L',0,'Every truck route needs one'],
+['Tyre & service bay lease',6,20,9,1,'L',0,'Lease to Apollo/MRF franchisee'],
+['EV truck/bus charging depot',25,40,9,2,'M',0,'Early but strategic'],
+['RMC plant land lease',2,30,10,1,'L',0,'Pure land rent to batching co.'],
+['Industrial canteen',6,25,5,3,'M',0,'Contract with nearby units'],
+['Labour camp housing (prefab)',15,40,6,3,'M',0,'Verified contractor tenants only'],
+['ITI / skill-training shed lease',8,25,9,1,'L',0,'CSR-funded programs rent space'],
+['Mobile tower lease',0,12,10,1,'L',1,'Set-and-forget income'],
+['Plant nursery wholesale yard',5,20,6,2,'L',0,'Feeds own landscaping too'],
+['Water supply business (borewell+tankers)',12,30,6,3,'M',0,'Industrial water demand'],
+['Solar panel + inverter godown',10,28,9,1,'L',0,'Green-energy distributor tenants'],
+['Scrap segregation yard (licensed)',8,30,6,3,'H',0,'Regulated; only with proper consents'],
+['Packaging unit for SAPTA D2C',8,25,7,2,'L',1,'Boxes packed where trucks are'],
+['Fuel bunk sublease (long shot)',5,40,9,4,'H',0,'Only if OMC approves location'],
+['Bonded/customs storage (later)',30,60,8,4,'M',0,'Port proximity play, year 5+'],
+['Hold & lease as open yard',2,15,10,1,'L',0,'Minimum-effort baseline']],
+'250-Gaj Urban Plot · Vizag Fringe':[
+['Hold & appreciate (VMRDA ring)',0,0,10,1,'L',1,'8–12%/yr historical; zero effort'],
+['Bank collateral for Square loan',0,0,10,1,'L',1,'Unlocks ₹40–60L cheap secured debt'],
+['G+3 rental apartment block',55,110,8,4,'M',1,'6–8 units × ₹15–18K; year-3 project'],
+['Builder JV (share of flats)',0,60,9,2,'M',1,'Zero capex; take 40–45% built area'],
+['PG hostel build (20 beds)',45,90,6,4,'M',0,'Near IT/colleges; operator-run'],
+['Paid parking lot (interim)',2,12,9,1,'L',1,'Gravel + guard + FASTag-style passes'],
+['Food-truck court (interim)',4,20,8,2,'L',0,'Evening footfall; power + seating'],
+['Prefab office rental',12,25,8,2,'L',0,'Container offices to site contractors'],
+['Dark store lease',10,35,9,2,'L',0,'Q-comm players want fringe nodes'],
+['Nursery retail point',3,15,6,2,'L',0,'SAPTA Farms city touchpoint'],
+['EV charging station',15,25,9,2,'M',0,'CPO partnership model'],
+['Laundry hub (B2B)',10,25,6,3,'M',0,'Serves own Stays + hotels'],
+['Clinic building lease',35,55,9,3,'L',0,'Build-to-suit for diagnostics chain'],
+['Daycare/preschool build-to-suit',30,50,8,3,'L',0,'Franchise operator lease'],
+['Studio apartments (8 micro-units)',50,95,7,4,'M',0,'Highest ₹/sqft rent density'],
+['Co-living build',55,105,7,4,'M',0,'Operator tie-up (asset-light mgmt)'],
+['Self-storage mini-facility',25,45,9,2,'L',0,'Urban households; app-managed'],
+['Rooftop solar + ground rental',8,10,10,1,'L',0,'Layered income on any build'],
+['Ad hoarding (if corner visibility)',2,15,10,1,'L',0,'Municipal permit required'],
+['Sell into 2028 peak & redeploy',0,0,10,1,'L',0,'If Square needs equity, this is the source'],
+['Service-apartment block',60,120,7,4,'M',0,'Extends Stays brand into city'],
+['Ground commercial + resi above',65,115,8,4,'M',0,'Mixed-use maximizes plot FSI'],
+['Staff housing for group',20,0,9,2,'L',0,'Cuts group rental costs'],
+['Weekend flea-market ground',1,8,8,1,'L',0,'Community + brand visibility'],
+['Modular showroom lease',15,30,9,2,'L',0,'Tiles/sanitary brands want display space']],
+'Small Plots ×3 · Chodavaram (200/300/400 gaj)':[
+['Hold as appreciation bank',0,0,10,1,'L',1,'Village-town growth ring; near-zero holding cost'],
+['Milk collection center',3,15,7,2,'L',1,'Anchor for dairy belt; Heritage/Dodla tie-up'],
+['SAPTA nursery point-of-sale',2,10,6,2,'L',1,'Plants + compost + seeds retail'],
+['Packaging & dispatch micro-hub',5,18,7,2,'L',1,'D2C boxes packed near the farm'],
+['Cold-pressed oil micro-mill (ghani)',6,25,6,3,'M',1,'Groundnut/coconut; premium SKU'],
+['Staff quarters (2 units)',12,0,9,2,'L',1,'Farm caretaker + store staff housing'],
+['Paid parking (near market)',1,8,9,1,'L',0,'Two-wheeler stands on market days'],
+['Kirana build-to-let',8,15,9,2,'L',0,'Small shop + room above'],
+['Agri-input kiosk',3,12,7,2,'L',0,'Seed/fertilizer sub-dealer'],
+['Water-can plant',6,18,7,2,'L',0,'Village subscription rounds'],
+['Flour mill + spice grinding',4,15,5,2,'L',0,'Daily footfall service'],
+['Tailoring & training unit',2,8,6,2,'L',0,'Women-led micro-enterprise lease'],
+['Cattle-feed store',4,14,7,2,'L',0,'Pairs with dairy ecosystem'],
+['Tractor + implements rental base',10,25,6,3,'M',0,'Custom-hiring center (SMAM subsidy)'],
+['Small godown (2,000 sqft)',12,18,9,2,'L',0,'Traders + own storage'],
+['Tea point + snacks kiosk lease',1,6,9,1,'L',0,'Lease out only'],
+['Mobile tower lease',0,10,10,1,'L',0,'If catchment coverage gap exists'],
+['Hoarding site',1,6,10,1,'L',0,'Junction-facing plots only'],
+['Compost bagging & sales yard',2,10,7,2,'L',0,'Farm waste → branded compost'],
+['EV auto-rickshaw charging point',4,10,8,2,'L',0,'Village EV wave is coming'],
+['Function shamiana & chairs rental yard',5,15,6,2,'L',0,'Event gear stored + rented'],
+['Brick/material stock yard',2,10,8,1,'L',0,'Rent to local builders'],
+['Two-room PG for teachers',8,12,7,2,'L',0,'Near schools; steady tenants'],
+['Vet clinic room lease',2,8,9,1,'L',0,'Dairy belt needs one'],
+['Resale after SAPTA lifts area values',0,0,10,1,'L',0,'Brand halo = 20–30% premium exit']]};
+const iTabs=document.getElementById('ideatabs'),iTable=document.getElementById('ideatable'),iStats=document.getElementById('ideastats');
+const iKeys=Object.keys(IDEAS);let total=0;iKeys.forEach(k=>total+=IDEAS[k].length);
+document.querySelector('#p-ideas h1').textContent=`Idea Bank — ${total} Business Ideas Across 7 Assets`;
+document.querySelector('[data-p="ideas"]').lastChild.textContent=`Idea Bank (${total})`;
+iKeys.forEach((k,i)=>{const b=document.createElement('button');b.textContent=k.split('·')[0].trim();if(!i)b.className='on';b.onclick=()=>{iTabs.querySelectorAll('button').forEach(x=>x.className='');b.className='on';drawIdeas(k)};iTabs.appendChild(b);});
+function drawIdeas(k){const rows=IDEAS[k];const stars=rows.filter(r=>r[6]).length;
+ const avgA=(rows.reduce((s,r)=>s+r[3],0)/rows.length).toFixed(1);
+ iStats.innerHTML=`<div class="card kpi"><div class="lbl">${k}</div><div class="val">${rows.length} ideas</div><div class="chg up">${stars} selected for ecosystem ★</div></div>
+ <div class="card kpi"><div class="lbl">Capex range</div><div class="val">₹0–${Math.max(...rows.map(r=>r[1]))} L</div><div class="chg">profit potential to ₹${Math.max(...rows.map(r=>r[2]))}K/mo</div></div>
+ <div class="card kpi"><div class="lbl">Avg automation score</div><div class="val">${avgA}/10</div><div class="chg up">remote-operability of this asset</div></div>`;
+ iTable.innerHTML=`<tr><th>Idea</th><th>Capex</th><th>Profit /mo</th><th>Automation</th><th>Difficulty</th><th>Risk</th><th>Notes</th></tr>`+
+ rows.map(r=>`<tr><td><b>${r[6]?'★ ':''}${r[0]}</b></td><td class="num">${r[1]?('₹'+r[1]+' L'):'—'}</td><td class="num">${r[2]?('₹'+r[2]+'K'):'hold'}</td>
+ <td>${bar10(r[3])}</td><td>${'●'.repeat(r[4])}${'○'.repeat(5-r[4])}</td>
+ <td><span class="tag ${r[5]==='L'?'t-em':r[5]==='M'?'t-gold':'t-red'}">${r[5]==='L'?'LOW':r[5]==='M'?'MED':'HIGH'}</span></td>
+ <td style="color:var(--slate);font-size:11.5px">${r[7]}</td></tr>`).join('');}
+drawIdeas(iKeys[0]);
+
+/* ============ FINANCIAL CARDS ============ */
+const FIN=[
+{n:'Mango + dragon-fruit orchard (5 ac)',a:'Farm',cap:'₹20L gross → ₹12L net of MIDH/APMIP subsidy',rev:'₹0.5L/mo yr1–3 (intercrop) → ₹1.6L/mo avg from yr 4',op:'₹35K/mo (labour, inputs, power)',staff:'caretaker couple + seasonal',be:'Year 4 harvest',pay:'5.5 yrs',irr:'18–22%',roi:'~2.4× cash by yr 10 + land value 2×',fund:'Own + KCC crop loan; MIDH drip 50%, PM-KUSUM pump'},
+{n:'Poly-house vegetables (2,000 m²)',a:'Farm',cap:'₹40L gross → ₹20L net of 50% subsidy',rev:'₹1.8–2.5L/mo (capsicum, cucumber, exotic)',op:'₹80K/mo',staff:'2 trained + agronomist retainer',be:'Month 14–16',pay:'~2.5 yrs',irr:'30–35%',roi:'sells 40% to own kitchen/boxes at retail margin',fund:'APMIP subsidy + NABARD-refinanced term loan'},
+{n:'Farm-stay (4 cottages + 3 tents)',a:'Farm',cap:'₹43L (cottages 35 + tents/landscape 8)',rev:'₹2.8L/mo @ 45% blended occupancy, ADR ₹4.5K',op:'₹1.1L/mo (host couple, housekeeping, F&B costs)',staff:'host couple + part-time',be:'Month 10',pay:'~3 yrs',irr:'28–33%',roi:'also lifts farm produce sales 25%',fund:'Mudra/CGTMSE + AP tourism incentives (verify)'},
+{n:'Event lawn & venue',a:'Farm',cap:'₹18L (lawn, stage, power, toilets, parking)',rev:'₹2.0L/mo annualized (6–10 events/season-month @ ₹40–80K)',op:'₹60K/mo',staff:'event caretaker + vendor panel',be:'Month 12',pay:'~2 yrs',irr:'40%+',roi:'every event also markets stays & boxes',fund:'Internal accruals from Model B'},
+{n:'SAPTA Square ground floor (6,000 sqft)',a:'Commercial 1000 gaj',cap:'₹75L construction (your JDA share)',rev:'₹1.5L/mo rent + ₹0.5L own-store margin',op:'₹20K/mo (maintenance, security share)',staff:'store supervisor +2',be:'Month 1 post-completion (pre-leased)',pay:'~5 yrs on rent alone; ~3.5 with store',irr:'22–26% incl. property value ↑',roi:'anchor of village economy; floor-1 option value',fund:'LAP on urban plot + co-owner contributions per JDA'},
+{n:'Cloud kitchen + farm café',a:'Square',cap:'₹12L fit-out + equipment',rev:'₹3.0L/mo (tiffins, delivery, café)',op:'₹2.2L/mo (2 cooks, helper, ingredients net of farm transfer)',staff:'3 + delivery tie-up',be:'Month 8',pay:'~1.5 yrs',irr:'45%+',roi:'farm ingredients at cost = 8–10 pt margin edge',fund:'Mudra loan ₹10L'},
+{n:'Subscription boxes / D2C (400 boxes)',a:'Farm+Square+Logistics',cap:'₹6L (cold boxes, branding, app, van advance)',rev:'₹9.6L/mo GMV → ₹2.4L/mo contribution',op:'₹1.2L/mo (driver, packer, fuel, packaging)',staff:'2 + route driver',be:'Month 6 at 150 boxes',pay:'~1 yr',irr:'60%+',roi:'the compounding asset: owned customer base',fund:'Internal; working capital OD'},
+{n:'Processing unit (pickles, pulp, oils)',a:'Small plot / Square rear',cap:'₹15L gross → ₹10L net of PMFME 35%',rev:'₹2.0L/mo growing with D2C + exports',op:'₹1.3L/mo',staff:'3 women-led SHG tie-up',be:'Month 12',pay:'~2.5 yrs',irr:'30%',roi:'converts gluts into shelf-stable margin',fund:'PMFME credit-linked subsidy + Mudra'},
+{n:'Warehouse + yard, Sabbavaram',a:'30 cents',cap:'₹71L (PEB 65 + yard 6)',rev:'₹1.9L/mo (8K sqft @ ₹19 + yard passes)',op:'₹15K/mo (guard, upkeep)',staff:'1 guard',be:'Month 1 post-lease',pay:'~4 yrs',irr:'20–24% + industrial land ↑',roi:'steadiest engine; 9/10 automation',fund:'AIF 3% subvention loan (agri-linked cold room) + LAP'},
+{n:'Stays: duplex + Yendada flat',a:'Duplex + Flat',cap:'₹8L furnishing/smart-locks both',rev:'₹1.0L/mo blended (homestay + service apt)',op:'₹25K/mo (housekeeping, utilities, OTA fees)',staff:'part-time housekeeper ×2',be:'Month 1',pay:'~9 months',irr:'80%+ on cash',roi:'fastest payback in the portfolio',fund:'Own funds'}];
+document.getElementById('fincards').innerHTML=FIN.map((f,i)=>`<details class="acc"${i===0?' open':''}><summary><div class="icobox ${['i-em','i-em','i-blue','i-blue','i-gold','i-gold','i-purple','i-purple','i-navy','i-teal'][i]}">${['🌳','🥬','🏕️','🎪','🏪','🍛','📦','🍯','🏭','🏨'][i]}</div>${f.n}<span class="tag t-gray" style="margin-left:8px">${f.a}</span><span class="chev">▶</span></summary><div class="accbody"><table style="margin-top:10px">
+<tr><th style="width:180px">Metric</th><th>Value</th></tr>
+<tr><td><b>Capex</b></td><td>${f.cap}</td></tr>
+<tr><td><b>Revenue</b></td><td>${f.rev}</td></tr>
+<tr><td><b>Monthly expenses</b></td><td>${f.op}</td></tr>
+<tr><td><b>Staffing</b></td><td>${f.staff}</td></tr>
+<tr><td><b>Break-even</b></td><td>${f.be}</td></tr>
+<tr><td><b>Payback</b></td><td>${f.pay}</td></tr>
+<tr><td><b>10-yr IRR (est.)</b></td><td><b style="color:var(--em)">${f.irr}</b></td></tr>
+<tr><td><b>Return notes</b></td><td>${f.roi}</td></tr>
+<tr><td><b>Funding & subsidy</b></td><td>${f.fund}</td></tr></table></div></details>`).join('');
+
+/* ============ ROADMAP ============ */
+const ROAD=[
+['Day 1','Constitute the board','Family video call: adopt this plan, appoint decision-maker per vertical, open the SAPTA WhatsApp command group, engage CA + property lawyer, start title audit on all 7 assets.','₹0/mo'],
+['Day 7','Boots on ground','GM search starts (referrals + agency). Caretaker hired for farm. Photograph & video-document every asset. Order fencing quotes, CCTV quotes. List flat & duplex with brokers.','₹0/mo'],
+['Day 30','Income switched on','Flat + duplex leased. Farm short-lease signed for 7 ac. Hoardings booked on commercial frontage. LLP incorporation filed, trademark applied. CCTV live at farm & commercial plot.','₹0.7–1.2L/mo'],
+['Day 60','Foundation paperwork','Family Settlement MOU for 1000-gaj signed. Bank relationships opened (2 banks). Subsidy applications: MIDH drip, PM-KUSUM. Soil testing + orchard design by agronomist. Brand identity finalized.','₹1L/mo'],
+['Day 90','First construction','Orchard land prep + drip install on 3 ac (monsoon-aligned planting window). Duplex → homestay conversion begins. Website + GBP + Instagram live. First drone film shot.','₹1L/mo'],
+['Month 6','Hospitality pilot','2 glamping tents + event lawn v1 open for weekend bookings. Farm café weekends. Subscription box pilot: 50 families from intercrop veg. Booking bot live on WhatsApp.','₹2–2.5L/mo'],
+['Year 1','Model B complete','4-key farm-stay running 45%+ occupancy. 150+ subscription boxes. Orchard year-1 survival >90%. JDA registered for Square; bank sanction for construction. Review: proceed to Model C?','₹3.5–4.5L/mo'],
+['Year 3','Model C complete','SAPTA Square ground floor leased & store open. Poly-house + processing + warehouse live. 400+ boxes, 3 districts of D2C delivery. Orchard first commercial harvest. Team: GM + 3 leads + 12 staff.','₹14–18L/mo'],
+['Year 5','Scale decision','Model D evaluated: function hall + lodge floors, 10-key resort, full logistics park. Urban plot developed or JV’d. Portfolio value target ₹28–35 Cr. Debt fully serviced at DSCR ≥ 1.8.','₹25–32L/mo'],
+['Year 10','The ₹100 Cr institution','Wellness resort + exports + logistics platform + managed-farmstay network. Professional CEO, audited group accounts, succession executed via LLP + Wills. Optional: sell one vertical to crystallize value.','₹50L+/mo']];
+document.getElementById('timeline').innerHTML='<div style="position:relative;margin-top:24px;padding-left:26px;border-left:3px solid var(--line)">'+ROAD.map((r,i)=>`
+ <div style="position:relative;margin-bottom:22px">
+  <div style="position:absolute;left:-37px;top:2px;width:19px;height:19px;border-radius:50%;background:${i<5?'var(--em)':i<8?'var(--gold)':'var(--navy)'};border:3.5px solid #fff;box-shadow:0 0 0 2px ${i<5?'var(--em)':i<8?'var(--gold)':'var(--navy)'}"></div>
+  <div class="card hover" style="padding:15px 18px">
+   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline"><b style="font-size:14px">${r[0]}</b><span style="color:var(--em);font-weight:700;font-size:12px">· ${r[1]}</span><span class="pill" style="margin-left:auto">${r[3]}</span></div>
+   <p style="font-size:12.5px;color:var(--slate);margin-top:6px">${r[2]}</p>
+  </div></div>`).join('')+'</div>';
+
+/* ============ SOPS ============ */
+const SOPS=[
+['🔍','Property Inspection SOP','Weekly, every asset',['Caretaker walks a fixed route captured as a 12-point photo checklist (gate, fence corners, structures, water points, meters).','Photos upload to WhatsApp bot → auto-filed in Airtable with GPS+timestamp.','AI compares against last week; flags anomalies (broken fence, water pooling, encroachment signs).','GM reviews flags within 24h; creates repair ticket if needed.','Monthly: GM does one in-person deep inspection per asset with 40-point list.','Quarterly: drone flyover of farm + plots archived for encroachment evidence.']],
+['🔧','Maintenance SOP','Ticket-driven',['Any staff/tenant reports issue via WhatsApp (photo + voice note).','Bot creates ticket, auto-classifies severity: P1 safety/water/power (fix <24h), P2 functional (<72h), P3 cosmetic (<2wks).','Ticket auto-assigned to pre-approved vendor from panel with rate card.','Vendor uploads completion photo; requester confirms; ticket closes.','Payments only after closure confirmation, only by bank transfer.','Monthly preventive calendar: borewell service, drip flush, AC service, pest control, generator run.']],
+['🏠','Tenant Management SOP','Lifecycle',['Screening: ID + employment proof + previous-landlord call + police verification form. No cash tenants.','Registered rent agreement, 2-month deposit, UPI autopay mandate set on day 1.','Move-in: 30-photo condition report signed digitally by both sides.','Rent engine auto-invoices; D+7 unpaid → GM call; D+15 → formal notice template from lawyer.','Quarterly courtesy visit doubles as inspection.','Move-out: same 30-photo comparison, deposit settlement within 7 days with itemized deductions.']],
+['📅','Booking & Guest SOP','Stays + events',['All channels (WhatsApp, OTA, website) write into one Airtable calendar — no double-booking possible.','Auto-confirmation with payment link; balance due at check-in for events, prepaid for stays.','T-1 day: guest gets directions, smart-lock PIN (stays), house rules in Telugu/English.','Check-in: host photo-verifies ID; bot logs occupancy for compliance.','During stay: one WhatsApp check-in message at 6pm day 1.','Checkout: photo sweep by housekeeper, damage log within 2h, deposit release, review request at +4h.']],
+['🌾','Farm Operations SOP','Daily/seasonal',['Daily: caretaker logs irrigation runtime, labour count, harvest kg via 2-minute WhatsApp form.','Weekly: agronomist reviews photos + sensor data, issues week plan (spray/fertigation/prune).','Harvest: weigh → photo → grade A/B/C → A to boxes/store, B to kitchen/processing, C to compost.','Input purchases only from approved vendors against indent approved by GM.','Labour paid weekly via UPI against attendance photos.','Season close: yield vs plan review; next-season cropping decided by board with agronomist.']],
+['🧾','Accounting SOP','Daily→annual',['Every rupee in/out has a digital trail: UPI/bank only; petty cash ₹10K max with photo vouchers.','Daily: POS + gateway + bank auto-reconcile; mismatch >₹500 alerts owner.','Weekly: CA firm books all entries; GM approves expense classifications.','Monthly by day 7: P&L per business, cash flow, receivables aging to family board.','GST/TDS filings on compliance calendar with proof archived.','Annual: statutory audit + a second-firm internal audit + physical asset verification.']],
+['💰','Cash Collection SOP','Anti-leakage',['Default: no cash. QR standees at every till; card reader at store.','Unavoidable cash (market stalls, event balances): dual-count with photo of denomination sheet.','Cash deposited to bank within 24h; deposit slip photo → bot.','Cash-handling roles rotate monthly; never the same person counting and depositing.','Random monthly cash-drawer audit by GM; quarterly by CA.','Any unexplained variance >₹1,000 = incident report to board.']],
+['🤝','Vendor Management SOP','Panel-based',['Every category has 2–3 empaneled vendors with signed rate cards, reviewed yearly.','Onboarding: GST/PAN, bank details, two references — stored in vendor registry.','Work orders in writing (WhatsApp template counts); no verbal awards above ₹5K.','Three quotes mandatory above ₹25K; board approval above ₹1L.','Payment terms: 50/40/10 for works (advance/progress/retention 30 days).','Scorecard per job (time, quality, price); two poor scores = off panel.']],
+['🚨','Emergency SOP','Cyclone/fire/medical/security',['Laminated emergency card at every site: nearest hospital, fire, police, electrician, GM, owner numbers.','Cyclone watch (May–Nov): T-48h checklist — drain clears, loose items secured, tents down, guests informed/refunded, pumps raised, insurance photos taken.','Fire: extinguishers audited quarterly; staff drilled twice a year.','Medical: first-aid boxes + nearest-hospital route card; guest incidents logged + insurer informed same day.','Security breach: CCTV clip + police FIR within 12h; lawyer informed.','Post-event: damage photo set within 24h for insurance; board debrief within 72h.']],
+['⚖️','Legal & Compliance SOP','Calendar-driven',['Master compliance calendar in Airtable: leases, licenses (FSSAI, trade, tourism, fire NOC), insurance renewals, property tax, GST/TDS dates.','Auto-reminders T-30/T-7/T-1 to CA + GM + owner.','Original documents in bank locker; notarized copies + scans in encrypted cloud vault with family access matrix.','Any notice/summons photographed to lawyer within 24h; never signed for without legal review.','Land records (EC, adangal, tax receipts) re-pulled every 6 months to catch fraudulent entries early.','Annual legal health check: titles, agreements, board minutes, statutory registers.']],
+['📊','Monthly Audit SOP','Board ritual',['Fixed date: 2nd Saturday, 90-minute family video board meeting.','Pack auto-generated by day 7: P&L, cash, occupancy, funnel, tickets, compliance status, phase-gate progress.','GM presents 20 minutes; each lead 5 minutes; decisions logged in minutes register.','One surprise element monthly: random invoice trace, random CCTV day review, or mystery-guest report.','Actions tracked in Airtable with owners and deadlines; last month’s actions reviewed first.','Quarterly: CA joins; half-yearly: lawyer joins; yearly: full strategy offsite (on your own farm).']],
+['📡','Remote Monitoring SOP','Always-on',['Camera health check auto-pings daily; dead camera = P1 ticket.','8am owner digest: cash in, bookings, occupancy, task compliance %, alerts.','Geofenced staff attendance via phone app at farm/store/stays.','Sensor thresholds (soil moisture, tank level, cold-room temp) alert caretaker first, GM if unacknowledged 2h.','Weekly 15-min video walkthrough call: GM walks each active site live on camera.','Owner travels to India 2×/year: full physical audit week, vendor meets, staff appraisals, board offsite.']]];
+document.getElementById('soplist').innerHTML=SOPS.map((s,i)=>`<details class="acc"><summary><div class="icobox ${['i-em','i-gold','i-blue','i-purple','i-em','i-navy','i-gold','i-teal','i-red','i-navy','i-blue','i-purple'][i]}">${s[0]}</div>${s[1]}<span class="tag t-gray" style="margin-left:8px">${s[2]}</span><span class="chev">▶</span></summary><div class="accbody"><ol class="steps" style="margin-top:10px">${s[3].map(x=>`<li>${x}</li>`).join('')}</ol></div></details>`).join('');
+
+/* ============ RISKS ============ */
+const RISKS=[
+['Cyclone / flood damage',4,4,'Coastal AP reality. Cyclone-rated construction specs, raised plinths, drainage design, tents demountable in 3h, PMFBY + structural insurance, cyclone SOP drills.','t-red'],
+['Family co-ownership dispute (1000-gaj)',3,5,'Registered Family Settlement + JDA with decision rules and exit-price formula BEFORE construction. Independent CA maintains the joint account. Annual co-owner meeting.','t-red'],
+['Title / encroachment issues',3,4,'90-day title audit, fencing + boards + CCTV on all vacant land, EC re-pull every 6 months, drone photo archive as evidence, lawyer on retainer.','t-gold'],
+['Staff fraud / cash leakage',3,3,'UPI-first design, duty separation, rotating cash roles, surprise audits, CCTV on tills, vendor panel with bank-only payments.','t-gold'],
+['Crop failure / pest / drought',3,3,'Drip + borewell + farm pond redundancy, two-crop minimum, poly-house (weather-protected) share of produce, PMFBY, agronomist retainer.','t-gold'],
+['Tenant default / vacancy',2,3,'Screening SOP, deposits, autopay mandates, no tenant >20% of rent roll, anchor + small-tenant mix at Square.','t-em'],
+['Construction cost/time overrun',3,3,'Fixed-price contracts with retention, phase-gates, PM on weekly photo reporting, 10% contingency line, no phase 2 until phase 1 leases.','t-gold'],
+['Market price crash (produce)',3,2,'D2C subscription locks price ahead of mandi, processing unit absorbs gluts, cold room delays sales, multi-crop portfolio.','t-em'],
+['Regulatory / license delays',2,3,'Compliance calendar, local liaison via GM, apply 90 days early, never operate unlicensed guest stays or food units.','t-em'],
+['Key-person risk (GM leaves)',3,3,'Everything in SOPs + Airtable (institutional memory), deputy per vertical, 90-day notice + handover bonus clause, owner can run remotely for 60 days on systems alone.','t-gold']];
+const cell=(p,i)=>{const s=p*i;return s>=16?'#DC2626':s>=9?'#D97706':s>=4?'#EAB308':'#0E9F6E'};
+document.getElementById('riskmatrix').innerHTML=`<div class="lbl" style="font-size:11px;font-weight:700;color:var(--mute);letter-spacing:1px;margin-bottom:10px">PROBABILITY × IMPACT HEATMAP</div>
+<div style="display:grid;grid-template-columns:90px repeat(5,1fr);gap:4px;font-size:10px">
+${[5,4,3,2,1].map(imp=>`<div style="display:flex;align-items:center;justify-content:end;padding-right:8px;color:var(--slate);font-weight:600">${['','Minor','Moderate','Major','Severe','Critical'][imp]}</div>`+
+ [1,2,3,4,5].map(pr=>{const here=RISKS.map((r,idx)=>r[1]===pr&&r[2]===imp?idx+1:null).filter(x=>x);
+ return `<div style="min-height:44px;border-radius:8px;background:${cell(pr,imp)};opacity:.9;display:flex;align-items:center;justify-content:center;gap:4px;color:#fff;font-weight:800;font-size:12px">${here.map(h=>`<span title="${RISKS[h-1][0]}" style="background:rgba(255,255,255,.25);border-radius:6px;padding:2px 7px;cursor:default">${h}</span>`).join('')}</div>`}).join('')).join('')}
+<div></div>${['Rare','Unlikely','Possible','Likely','Almost certain'].map(x=>`<div style="text-align:center;color:var(--slate);font-weight:600;padding-top:4px">${x}</div>`).join('')}</div>
+<p style="font-size:11px;color:var(--mute);margin-top:10px">Numbers = risk IDs in the register below. Green zones need monitoring; amber need designed controls; red need capital-grade mitigation before proceeding.</p>`;
+document.getElementById('risktable').innerHTML=`<tr><th>#</th><th>Risk</th><th>P×I score</th><th>Designed mitigation</th></tr>`+RISKS.map((r,i)=>`<tr><td><b>${i+1}</b></td><td><b>${r[0]}</b></td><td><span class="tag ${r[4]}">${r[1]*r[2]} / 25</span></td><td style="color:var(--slate)">${r[3]}</td></tr>`).join('');
+
+/* ============ GANTT ============ */
+const G=[['Design + approvals',0,15,100],['Foundation',12,25,100],['Structure G floor',30,30,70],['MEP + finishes',52,28,20],['Leasing & fit-outs',68,32,10]];
+document.getElementById('gantt').innerHTML=G.map(g=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--slate);font-weight:600"><span>${g[0]}</span><span>${g[3]}%</span></div>
+<div style="position:relative;height:16px;background:var(--soft);border-radius:99px;margin-top:3px"><div style="position:absolute;left:${g[1]}%;width:${g[2]}%;height:100%;border-radius:99px;background:linear-gradient(90deg,#94A3B8,#CBD5E1)"></div><div style="position:absolute;left:${g[1]}%;width:${g[2]*g[3]/100}%;height:100%;border-radius:99px;background:linear-gradient(90deg,#0E9F6E,#0D9488)"></div></div></div>`).join('')+'<p style="font-size:10.5px;color:var(--mute)">Grey = planned window · green = completed (illustrative)</p>';
+
+/* ============ CHARTS ============ */
+let done={};
+function mk(id,cfg){const el=document.getElementById(id);if(!el||done[id])return;const r=el.getBoundingClientRect();if(r.width===0)return;done[id]=new Chart(el,cfg);}
+Chart.defaults.font.family='-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';Chart.defaults.color='#667085';Chart.defaults.font.size=10.5;
+const gl={grid:{color:'#EEF1F6'}};
+function renderCharts(){
+ mk('ch-cash',{type:'bar',data:{labels:['Day 30','M6','Yr 1','Yr 2','Yr 3','Yr 5','Yr 7','Yr 10'],datasets:[{label:'Monthly cash flow ₹L',data:[1,2.4,4,9,16,28,38,55],backgroundColor:'#0E9F6E',borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:gl,x:{grid:{display:false}}}}});
+ mk('ch-worth',{type:'line',data:{labels:['Now','Yr 1','Yr 2','Yr 3','Yr 5','Yr 7','Yr 10'],datasets:[{label:'Portfolio ₹Cr',data:[8.2,10,13,18,32,55,100],borderColor:'#1D4ED8',backgroundColor:'rgba(29,78,216,.08)',fill:true,tension:.35,pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:gl,x:{grid:{display:false}}}}});
+ mk('ch-mix',{type:'doughnut',data:{labels:['Commercial 1000g','Farm 10ac','Duplex','Yendada flat','Urban plot','Sabbavaram','Small plots'],datasets:[{data:[2.75,2.15,1.1,0.95,0.8,0.65,0.47],backgroundColor:['#B7791F','#0E9F6E','#1D4ED8','#3B82F6','#64748B','#7C3AED','#94A3B8'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right'}},cutout:'58%'}});
+ mk('ch-fund',{type:'doughnut',data:{labels:['Family equity','Bank LAP/term loans','Govt subsidies','Internal accruals (Model B FCF)'],datasets:[{data:[45,72,23,20],backgroundColor:['#0B1E3B','#1D4ED8','#0E9F6E','#B7791F'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right'},tooltip:{callbacks:{label:c=>c.label+': ₹'+c.raw+'L'}}},cutout:'58%'}});
+ mk('ch-engine',{type:'bar',data:{labels:['Stays & events','Retail + kitchen','Farm + boxes','Warehouse + yard','Rents (flat/duplex/misc)'],datasets:[{data:[4.8,4.2,3.6,1.9,1.9],backgroundColor:['#1D4ED8','#B7791F','#0E9F6E','#7C3AED','#64748B'],borderRadius:6}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:gl,y:{grid:{display:false}}}}});
+ mk('ch-irr',{type:'bar',data:{labels:['Stays (flat+duplex)','Boxes D2C','Cloud kitchen','Event lawn','Poly-house','Processing','Farm-stay','Square','Warehouse','Orchard'],datasets:[{data:[80,60,45,40,32,30,30,24,22,20],backgroundColor:'#0D9488',borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{...gl,title:{display:true,text:'IRR %'}},x:{grid:{display:false},ticks:{maxRotation:60,minRotation:40}}}}});
+ mk('ch-funnel',{type:'bar',data:{labels:['Reel views 220K','Profile visits 18K','WhatsApp enquiries 640','Qualified 310','Bookings 96','Repeat/referral 31'],datasets:[{data:[220000,18000,640,310,96,31],backgroundColor:['#C7D2FE','#A5B4FC','#818CF8','#6366F1','#4F46E5','#4338CA'],borderRadius:5}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{...gl,type:'logarithmic'},y:{grid:{display:false}}}}});
+}
+renderCharts();
+</script>
+</body>
+</html>
